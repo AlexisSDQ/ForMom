@@ -18,8 +18,8 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* Fondo Rojo Navideño vibrante con centro cálido */
-            background: radial-gradient(circle at top, #c81d25 0%, #8c0d13 55%, #4a0408 100%);
+            /* Fondo blanco cálido tipo salón navideño luminoso */
+            background: radial-gradient(circle at center, #ffffff 0%, #fdf6f5 60%, #f3e4e2 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -28,10 +28,11 @@
             overflow: hidden;
             text-align: center;
             padding: 16px;
-            color: #fff;
+            color: #4a151b;
             position: relative;
         }
 
+        /* Lienzo de nieve sutil sobre fondo blanco */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -39,34 +40,163 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 1;
+            z-index: 3;
         }
 
-        /* Luces navideñas en rojo, blanco y dorado */
-        .lights-bar {
+        /* CINTA Y LAZO ROJO SUPERIOR */
+        .top-ribbon-container {
             position: fixed;
-            top: -5px;
+            top: 0;
             left: 0;
             width: 100%;
-            display: flex;
-            justify-content: space-around;
-            z-index: 2;
+            height: 75px;
             pointer-events: none;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
         }
 
-        .bulb {
-            width: 12px;
-            height: 18px;
-            border-radius: 50%;
-            animation: glow 1.5s infinite alternate;
+        .ribbon-band {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(180deg, #ff3b3f 0%, #c81d25 55%, #8c0d13 100%);
+            box-shadow: 0 4px 10px rgba(140, 13, 19, 0.28);
+            border-top: 1.5px solid #ffd700;
+            border-bottom: 1.5px solid #ffd700;
         }
-        .bulb:nth-child(3n+1) { background: #ffffff; box-shadow: 0 0 14px #ffffff; animation-delay: 0s; }
-        .bulb:nth-child(3n+2) { background: #ff3b3f; box-shadow: 0 0 14px #ff3b3f; animation-delay: 0.4s; }
-        .bulb:nth-child(3n+3) { background: #ffd700; box-shadow: 0 0 14px #ffd700; animation-delay: 0.8s; }
 
-        @keyframes glow {
-            from { opacity: 0.5; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1.15); }
+        .ribbon-bow-svg {
+            position: relative;
+            width: 120px;
+            height: 72px;
+            margin-top: 2px;
+            filter: drop-shadow(0 6px 10px rgba(120, 10, 15, 0.35));
+            z-index: 21;
+        }
+
+        /* ESCENA DE FONDO: CHIMENEA ENCENDIDA + ÁRBOL CON LUCES REALES */
+        .living-room-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Piso cálido sutil abajo */
+        .floor-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            background: linear-gradient(180deg, rgba(215, 185, 165, 0.25) 0%, rgba(185, 145, 120, 0.45) 100%);
+            border-top: 2px solid rgba(180, 140, 115, 0.3);
+        }
+
+        /* CHIMENEA NAVIDEÑA (Abajo a la izquierda) */
+        .fireplace-wrap {
+            position: absolute;
+            bottom: 18px;
+            left: 3%;
+            width: 245px;
+            height: 235px;
+            opacity: 0.92;
+            transition: all 0.4s ease;
+        }
+
+        /* Fuego animado dentro de la chimenea */
+        .fire-flames {
+            transform-origin: 122px 195px;
+            animation: fireFlicker 0.85s infinite alternate ease-in-out;
+        }
+
+        .fire-flames-inner {
+            transform-origin: 122px 198px;
+            animation: fireFlicker 0.55s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes fireFlicker {
+            0% { transform: scaleY(0.95) scaleX(1.02) skewX(-2deg); opacity: 0.9; }
+            50% { transform: scaleY(1.06) scaleX(0.97) skewX(2deg); opacity: 1; }
+            100% { transform: scaleY(0.98) scaleX(1.03) skewX(-1deg); opacity: 0.94; }
+        }
+
+        .fire-glow {
+            animation: hearthGlow 1.4s infinite alternate;
+        }
+
+        @keyframes hearthGlow {
+            from { opacity: 0.45; }
+            to { opacity: 0.8; }
+        }
+
+        /* Chispas del fuego */
+        .ember {
+            animation: emberRise 2s infinite ease-out;
+        }
+        .e2 { animation-delay: 0.7s; }
+        .e3 { animation-delay: 1.3s; }
+
+        @keyframes emberRise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-48px) translateX(8px) scale(0.2); opacity: 0; }
+        }
+
+        /* ÁRBOL DE NAVIDAD CON LUCES REALES (Abajo a la derecha) */
+        .tree-wrap {
+            position: absolute;
+            bottom: 14px;
+            right: 2.5%;
+            width: 240px;
+            height: 310px;
+            opacity: 0.95;
+            transition: all 0.4s ease;
+        }
+
+        /* Lucecitas estilo foco real */
+        .real-bulb {
+            animation: realTwinkle 1.6s infinite alternate ease-in-out;
+        }
+        .rb-1 { animation-delay: 0s; }
+        .rb-2 { animation-delay: 0.45s; }
+        .rb-3 { animation-delay: 0.9s; }
+        .rb-4 { animation-delay: 1.3s; }
+
+        @keyframes realTwinkle {
+            0% { opacity: 0.35; filter: drop-shadow(0 0 2px #fff6c2); }
+            100% { opacity: 1; filter: drop-shadow(0 0 9px #ffdf73) drop-shadow(0 0 16px #ff9d00); }
+        }
+
+        .star-top {
+            transform-origin: 120px 26px;
+            animation: starPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes starPulse {
+            from { transform: scale(0.95); filter: drop-shadow(0 0 6px #ffd700); }
+            to { transform: scale(1.08); filter: drop-shadow(0 0 16px #ffea75); }
+        }
+
+        /* Ajuste en celulares para que chimenea y árbol queden armoniosos en las esquinas */
+        @media (max-width: 768px) {
+            .fireplace-wrap {
+                width: 155px;
+                height: 150px;
+                left: -10px;
+                bottom: 8px;
+                opacity: 0.78;
+            }
+            .tree-wrap {
+                width: 155px;
+                height: 200px;
+                right: -12px;
+                bottom: 8px;
+                opacity: 0.82;
+            }
         }
 
         /* FASE 1: REINA NAVIDEÑA + MICHIS */
@@ -78,6 +208,7 @@
             align-items: center;
             width: 100%;
             max-width: 680px;
+            margin-top: 38px;
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
@@ -89,16 +220,16 @@
         }
 
         .instruction {
-            font-size: 1.08rem;
-            font-weight: 600;
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #b31217;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid #d42426;
             padding: 6px 18px;
             border-radius: 25px;
-            margin-bottom: 18px;
-            letter-spacing: 0.4px;
-            text-shadow: 0 2px 6px rgba(120, 0, 0, 0.5);
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 14px rgba(180, 20, 30, 0.14);
             animation: pulse 2s infinite;
         }
 
@@ -113,12 +244,12 @@
 
         .pet-ornament {
             position: relative;
-            width: 138px;
+            width: 136px;
             background: #ffffff;
-            padding: 6px 6px 16px 6px;
+            padding: 6px 6px 15px 6px;
             border-radius: 16px;
-            border: 3px solid #ffffff;
-            box-shadow: 0 10px 25px rgba(60, 0, 5, 0.45);
+            border: 2.5px solid #d42426;
+            box-shadow: 0 10px 24px rgba(130, 15, 25, 0.18);
             flex-shrink: 0;
             transform-origin: top center;
         }
@@ -133,12 +264,12 @@
 
         .pet-ornament img {
             width: 100%;
-            height: 126px;
+            height: 124px;
             object-fit: cover;
             object-position: center 25%;
             border-radius: 11px;
             display: block;
-            border: 1.5px solid #d42426;
+            border: 1px solid rgba(212, 36, 38, 0.25);
         }
 
         .pet-pin {
@@ -159,7 +290,7 @@
             line-height: 1;
         }
 
-        /* BOTÓN CIRCULAR DE LA REINA EN BLANCO Y ROJO */
+        /* BOTÓN CIRCULAR DE LA REINA SOBRE FONDO BLANCO */
         .queen-container {
             position: relative;
             width: 235px;
@@ -189,7 +320,7 @@
         }
 
         .progress-ring__circle-bg {
-            stroke: rgba(255, 255, 255, 0.35);
+            stroke: rgba(212, 36, 38, 0.16);
         }
 
         .progress-ring__circle {
@@ -206,7 +337,6 @@
             pointer-events: none;
         }
 
-        /* Círculo interior blanco luminoso con halo rojo */
         .emoji-wrapper {
             position: relative;
             width: 174px;
@@ -216,13 +346,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle, #ffffff 55%, #ffe6e8 100%);
-            border: 4px solid #ffffff;
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.45), inset 0 0 15px rgba(212, 36, 38, 0.18);
+            background: radial-gradient(circle, #ffffff 55%, #ffe9ec 100%);
+            border: 4px solid #d42426;
+            box-shadow: 0 10px 28px rgba(180, 20, 30, 0.2), inset 0 0 14px rgba(212, 36, 38, 0.12);
             pointer-events: none;
         }
 
-        /* Capa base en tono rosado/rojo cálido (nada gris) */
         .princess-soft {
             position: absolute;
             bottom: 6px;
@@ -234,7 +363,6 @@
             pointer-events: none;
         }
 
-        /* Cortina fluida que sube desde abajo */
         .fill-mask {
             position: absolute;
             bottom: 6px;
@@ -275,40 +403,43 @@
 
         @media (max-width: 520px) {
             .center-showcase { gap: 8px; }
-            .pet-ornament { width: 102px; padding: 5px 5px 12px 5px; }
-            .pet-ornament img { height: 94px; }
-            .queen-container { width: 180px; height: 180px; }
-            .emoji-wrapper { width: 134px; height: 134px; }
-            .princess-soft, .fill-mask, .princess-filled { width: 120px; }
-            .princess-soft, .princess-filled { height: 120px; }
+            .pet-ornament { width: 100px; padding: 5px 5px 12px 5px; }
+            .pet-ornament img { height: 92px; }
+            .queen-container { width: 178px; height: 178px; }
+            .emoji-wrapper { width: 132px; height: 132px; }
+            .princess-soft, .fill-mask, .princess-filled { width: 118px; }
+            .princess-soft, .princess-filled { height: 118px; }
         }
 
         .counter {
             margin-top: 14px;
             font-size: 0.95rem;
             font-weight: 700;
-            color: #c81d25;
-            background: #ffffff;
+            color: #ffffff;
+            background: linear-gradient(135deg, #e62e31 0%, #b31217 100%);
             padding: 4px 18px;
             border-radius: 20px;
-            box-shadow: 0 4px 12px rgba(60, 0, 5, 0.35);
+            box-shadow: 0 4px 12px rgba(180, 20, 30, 0.25);
         }
 
         .phrase-box {
-            min-height: 105px;
-            margin-top: 16px;
+            min-height: 100px;
+            margin-top: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            max-width: 360px;
-            padding: 0 10px;
+            max-width: 370px;
+            padding: 0 12px;
         }
 
         .phrase-text {
-            font-size: 1.42rem;
+            font-size: 1.38rem;
             font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 3px 12px rgba(70, 0, 5, 0.8), 0 0 18px rgba(255, 255, 255, 0.45);
+            color: #9e1114;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 8px 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(150, 15, 20, 0.12);
             line-height: 1.35;
             opacity: 0;
             transform: translateY(15px) scale(0.95);
@@ -341,12 +472,16 @@
         }
 
         .gift-prompt {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 10px rgba(70, 0, 0, 0.7);
+            color: #b31217;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid #d42426;
+            padding: 8px 20px;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(150, 15, 20, 0.16);
             margin-bottom: 45px;
-            max-width: 300px;
+            max-width: 310px;
             line-height: 1.4;
             animation: pulse 1.8s infinite;
         }
@@ -372,7 +507,7 @@
             position: absolute;
             width: 250px;
             height: 250px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 215, 0, 0.25) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(212, 36, 38, 0.22) 0%, rgba(255, 215, 0, 0.18) 45%, transparent 70%);
             border-radius: 50%;
             z-index: -1;
         }
@@ -381,9 +516,9 @@
             position: relative;
             width: 184px;
             height: 42px;
-            background: linear-gradient(135deg, #ffffff 0%, #f5e6e8 100%);
+            background: linear-gradient(135deg, #e62e31 0%, #b31217 100%);
             border-radius: 10px;
-            box-shadow: 0 6px 15px rgba(60, 0, 0, 0.4);
+            box-shadow: 0 6px 15px rgba(120, 10, 15, 0.35);
             z-index: 5;
             display: flex;
             justify-content: center;
@@ -395,7 +530,7 @@
             content: '';
             width: 34px;
             height: 100%;
-            background: linear-gradient(90deg, #b31217, #e62e31, #b31217);
+            background: linear-gradient(90deg, #ffffff, #fff5f5, #ffffff);
         }
 
         .gift-bow {
@@ -412,16 +547,17 @@
         }
 
         @keyframes bowPulse {
-            from { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
-            to { transform: scale(1.16); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1)); }
+            from { transform: scale(1); filter: drop-shadow(0 2px 6px rgba(180, 20, 30, 0.4)); }
+            to { transform: scale(1.16); filter: drop-shadow(0 4px 14px rgba(212, 36, 38, 0.75)); }
         }
 
         .bow-left, .bow-right {
             width: 40px;
             height: 32px;
-            border: 7px solid #ff2a30;
+            border: 7px solid #ffffff;
             border-radius: 50% 50% 0 50%;
-            background: rgba(255, 255, 255, 0.85);
+            background: #e62e31;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
 
         .bow-left { transform: rotate(-25deg); margin-right: -4px; }
@@ -431,19 +567,19 @@
             position: absolute;
             width: 20px;
             height: 20px;
-            background: radial-gradient(circle, #ff5e62, #b31217);
-            border: 2px solid #ffffff;
+            background: radial-gradient(circle, #ffffff, #ffe3e3);
+            border: 2px solid #d42426;
             border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
 
         .gift-body {
             position: relative;
             width: 166px;
             height: 130px;
-            background: linear-gradient(180deg, #ffffff 0%, #f2dede 100%);
+            background: linear-gradient(180deg, #d42426 0%, #8e0e11 100%);
             border-radius: 0 0 14px 14px;
-            box-shadow: 0 15px 30px rgba(60, 0, 0, 0.5);
+            box-shadow: 0 15px 30px rgba(120, 10, 15, 0.35);
             display: flex;
             justify-content: center;
             overflow: hidden;
@@ -453,7 +589,7 @@
             content: '';
             width: 34px;
             height: 100%;
-            background: linear-gradient(90deg, #b31217, #e62e31, #b31217);
+            background: linear-gradient(90deg, #ffffff, #fff5f5, #ffffff);
         }
 
         .gift-body::after {
@@ -463,8 +599,8 @@
             left: 0;
             width: 100%;
             height: 28px;
-            background: linear-gradient(180deg, #b31217, #e62e31, #b31217);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            background: linear-gradient(180deg, #ffffff, #fff5f5, #ffffff);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
         }
 
         .gift-box-wrapper.opened { animation: none; }
@@ -491,7 +627,7 @@
         .modal {
             position: fixed;
             inset: 0;
-            background: rgba(65, 5, 10, 0.82);
+            background: rgba(65, 5, 10, 0.78);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
@@ -516,7 +652,7 @@
                 repeating-linear-gradient(transparent, transparent 27px, rgba(212, 36, 38, 0.1) 28px);
             border-radius: 14px;
             padding: 26px 16px 20px 16px;
-            box-shadow: 0 25px 60px rgba(45, 0, 5, 0.65);
+            box-shadow: 0 25px 60px rgba(45, 0, 5, 0.55);
             border: 3px solid #d42426;
             color: #3d2c24;
             text-align: left;
@@ -727,20 +863,215 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.85; }
+            0%, 100% { opacity: 0.88; }
             50% { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="snowCanvas"></canvas>
-
-    <div class="lights-bar">
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <!-- CINTA Y LAZO ROJO SUPERIOR -->
+    <div class="top-ribbon-container">
+        <div class="ribbon-band"></div>
+        <svg class="ribbon-bow-svg" viewBox="0 0 140 85">
+            <!-- Colas del lazo -->
+            <path d="M62 42 L32 78 L46 74 L52 82 L68 45 Z" fill="#b31217"/>
+            <path d="M78 42 L108 78 L94 74 L88 82 L72 45 Z" fill="#b31217"/>
+            <!-- Oreja izquierda -->
+            <path d="M65 36 C35 8, 12 18, 16 42 C20 62, 48 54, 65 42 Z" fill="#e62e31" stroke="#990f12" stroke-width="2"/>
+            <path d="M56 38 C38 22, 26 28, 28 40 C30 48, 46 44, 56 38 Z" fill="#ff5e62" opacity="0.5"/>
+            <!-- Oreja derecha -->
+            <path d="M75 36 C105 8, 128 18, 124 42 C120 62, 92 54, 75 42 Z" fill="#e62e31" stroke="#990f12" stroke-width="2"/>
+            <path d="M84 38 C102 22, 114 28, 112 40 C110 48, 94 44, 84 38 Z" fill="#ff5e62" opacity="0.5"/>
+            <!-- Nudo central con borde dorado -->
+            <rect x="60" y="27" width="20" height="22" rx="6" fill="#c81d25" stroke="#ffd700" stroke-width="2"/>
+        </svg>
     </div>
+
+    <!-- SALÓN NAVIDEÑO DE FONDO: CHIMENEA ENCENDIDA + ÁRBOL CON LUCES REALES -->
+    <div class="living-room-bg">
+        <div class="floor-line"></div>
+
+        <!-- CHIMENEA CON FUEGO Y COSITAS DE NAVIDAD -->
+        <svg class="fireplace-wrap" viewBox="0 0 250 240">
+            <defs>
+                <radialGradient id="hearthLight" cx="50%" cy="70%" r="55%">
+                    <stop offset="0%" stop-color="#ff9d00" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#ff3b00" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#ff3b00"/>
+                    <stop offset="55%" stop-color="#ff8c00"/>
+                    <stop offset="100%" stop-color="#ffe600"/>
+                </linearGradient>
+                <linearGradient id="flameInner" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#ffae00"/>
+                    <stop offset="100%" stop-color="#ffffff"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Estructura de ladrillos cálidos -->
+            <rect x="25" y="75" width="200" height="155" rx="6" fill="#b84a39" stroke="#7d2c20" stroke-width="3"/>
+            <!-- Detalles de ladrillos -->
+            <g fill="#9e3829" opacity="0.7">
+                <rect x="35" y="90" width="28" height="12" rx="2"/><rect x="70" y="90" width="32" height="12" rx="2"/>
+                <rect x="148" y="90" width="30" height="12" rx="2"/><rect x="184" y="90" width="28" height="12" rx="2"/>
+                <rect x="35" y="120" width="22" height="12" rx="2"/><rect x="190" y="120" width="24" height="12" rx="2"/>
+                <rect x="35" y="155" width="24" height="12" rx="2"/><rect x="188" y="155" width="26" height="12" rx="2"/>
+                <rect x="35" y="190" width="22" height="12" rx="2"/><rect x="190" y="190" width="24" height="12" rx="2"/>
+            </g>
+
+            <!-- Repisa superior de madera -->
+            <rect x="12" y="62" width="226" height="18" rx="5" fill="#6e3b23" stroke="#4a2514" stroke-width="2.5"/>
+            <!-- Base inferior -->
+            <rect x="14" y="224" width="222" height="14" rx="4" fill="#6e3b23" stroke="#4a2514" stroke-width="2"/>
+
+            <!-- Guirnalda verde y moños en la repisa -->
+            <path d="M22 80 Q65 96 125 80 Q185 96 228 80" fill="none" stroke="#1e6b34" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="48" cy="86" r="4" fill="#e62e31"/><circle cx="85" cy="87" r="4" fill="#ffd700"/>
+            <circle cx="125" cy="81" r="5" fill="#e62e31"/><circle cx="165" cy="87" r="4" fill="#ffd700"/>
+            <circle cx="202" cy="86" r="4" fill="#e62e31"/>
+
+            <!-- Velitas navideñas sobre la repisa -->
+            <rect x="42" y="42" width="10" height="20" rx="2" fill="#fffdf5" stroke="#d4af37" stroke-width="1"/>
+            <ellipse cx="47" cy="37" rx="3" ry="5" fill="#ffae00" class="fire-flames"/>
+            <rect x="58" y="47" width="9" height="15" rx="2" fill="#e62e31"/>
+            <ellipse cx="62.5" cy="42" rx="2.5" ry="4.5" fill="#ffae00" class="fire-flames-inner"/>
+
+            <!-- Portarretrato y esferita sobre la repisa -->
+            <rect x="182" y="38" width="24" height="24" rx="3" fill="#ffd700" stroke="#9e7b1c" stroke-width="1.5"/>
+            <rect x="186" y="42" width="16" height="16" fill="#fff5f5"/>
+            <text x="194" y="54" font-size="10" text-anchor="middle">🎄</text>
+
+            <!-- Interior oscuro de la chimenea -->
+            <path d="M68 224 L68 135 Q68 108 125 108 Q182 108 182 135 L182 224 Z" fill="#261311" stroke="#4a2514" stroke-width="3"/>
+            <!-- Resplandor cálido del fuego -->
+            <ellipse cx="125" cy="180" rx="52" ry="45" fill="url(#hearthLight)" class="fire-glow"/>
+
+            <!-- Troncos de leña -->
+            <rect x="88" y="206" width="74" height="12" rx="6" transform="rotate(-8 125 212)" fill="#4e2a18"/>
+            <rect x="92" y="208" width="68" height="11" rx="5" transform="rotate(10 125 212)" fill="#3b1e10"/>
+
+            <!-- Llamas animadas -->
+            <g class="fire-flames">
+                <path d="M95 210 C88 182, 108 168, 112 146 C120 165, 130 155, 136 140 C145 162, 162 178, 152 210 Z" fill="url(#flameOuter)"/>
+            </g>
+            <g class="fire-flames-inner">
+                <path d="M106 210 C104 192, 118 182, 124 166 C132 182, 144 190, 140 210 Z" fill="url(#flameInner)"/>
+            </g>
+
+            <!-- Chispas subiendo -->
+            <circle cx="115" cy="155" r="2" fill="#ffe600" class="ember"/>
+            <circle cx="132" cy="162" r="1.8" fill="#ff9d00" class="ember e2"/>
+            <circle cx="122" cy="148" r="1.5" fill="#ffffff" class="ember e3"/>
+
+            <!-- Calcetines navideños colgados -->
+            <g transform="translate(76, 84)">
+                <path d="M0 0 L14 0 L14 22 C14 30, 2 32, 0 26 C-2 21, 4 18, 4 14 L0 14 Z" fill="#e62e31"/>
+                <rect x="-1" y="0" width="16" height="6" rx="2" fill="#ffffff"/>
+            </g>
+            <g transform="translate(158, 84)">
+                <path d="M0 0 L14 0 L14 22 C14 30, 2 32, 0 26 C-2 21, 4 18, 4 14 L0 14 Z" fill="#1e7e34"/>
+                <rect x="-1" y="0" width="16" height="6" rx="2" fill="#ffffff"/>
+            </g>
+        </svg>
+
+        <!-- ÁRBOL DE NAVIDAD CON LUCECITAS QUE PARECEN VERDADERAS -->
+        <svg class="tree-wrap" viewBox="0 0 240 310">
+            <defs>
+                <radialGradient id="bulbGlowWarm" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="35%" stop-color="#fff099"/>
+                    <stop offset="70%" stop-color="#ffae00" stop-opacity="0.7"/>
+                    <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="pineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#277a3e"/>
+                    <stop offset="100%" stop-color="#114721"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Maceta y tronco -->
+            <rect x="104" y="255" width="32" height="28" fill="#5c3317"/>
+            <path d="M88 278 L152 278 L144 305 L96 305 Z" fill="#b31217" stroke="#ffd700" stroke-width="2"/>
+
+            <!-- Capas frondosas del pino -->
+            <path d="M120 155 L32 260 Q120 274 208 260 Z" fill="url(#pineGrad)"/>
+            <path d="M120 110 L46 205 Q120 218 194 205 Z" fill="url(#pineGrad)"/>
+            <path d="M120 68 L62 152 Q120 163 178 152 Z" fill="url(#pineGrad)"/>
+            <path d="M120 34 L82 102 Q120 110 158 102 Z" fill="#2d8a47"/>
+
+            <!-- Guirnalda dorada en espiral -->
+            <path d="M90 95 Q125 108 152 96" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
+            <path d="M68 145 Q122 165 172 145" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
+            <path d="M50 200 Q120 225 190 200" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
+
+            <!-- Esferas rojas y doradas -->
+            <circle cx="95" cy="132" r="7" fill="#e62e31"/><circle cx="93" cy="130" r="2" fill="#ff9e9e"/>
+            <circle cx="148" cy="128" r="7" fill="#ffd700"/><circle cx="146" cy="126" r="2" fill="#ffffff"/>
+            <circle cx="78" cy="186" r="8" fill="#ffd700"/><circle cx="76" cy="184" r="2.2" fill="#ffffff"/>
+            <circle cx="132" cy="182" r="8" fill="#e62e31"/><circle cx="130" cy="180" r="2.2" fill="#ff9e9e"/>
+            <circle cx="166" cy="190" r="7" fill="#e62e31"/>
+            <circle cx="66" cy="242" r="8.5" fill="#e62e31"/>
+            <circle cx="115" cy="246" r="8.5" fill="#ffd700"/>
+            <circle cx="174" cy="242" r="8.5" fill="#ffd700"/>
+
+            <!-- LUCECITAS REALISTAS (Halo cálido + filamento blanco brillante) -->
+            <g class="real-bulb rb-1">
+                <circle cx="112" cy="84" r="12" fill="url(#bulbGlowWarm)"/>
+                <circle cx="112" cy="84" r="3.2" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-2">
+                <circle cx="136" cy="96" r="12" fill="url(#bulbGlowWarm)"/>
+                <circle cx="136" cy="96" r="3.2" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-3">
+                <circle cx="84" cy="120" r="13" fill="url(#bulbGlowWarm)"/>
+                <circle cx="84" cy="120" r="3.5" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-4">
+                <circle cx="122" cy="142" r="13" fill="url(#bulbGlowWarm)"/>
+                <circle cx="122" cy="142" r="3.5" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-1">
+                <circle cx="158" cy="146" r="13" fill="url(#bulbGlowWarm)"/>
+                <circle cx="158" cy="146" r="3.5" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-2">
+                <circle cx="64" cy="172" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="64" cy="172" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-3">
+                <circle cx="105" cy="194" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="105" cy="194" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-4">
+                <circle cx="152" cy="176" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="152" cy="176" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-1">
+                <circle cx="52" cy="228" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="52" cy="228" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-2">
+                <circle cx="92" cy="232" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="92" cy="232" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-3">
+                <circle cx="142" cy="234" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="142" cy="234" r="3.8" fill="#ffffff"/>
+            </g>
+            <g class="real-bulb rb-4">
+                <circle cx="186" cy="228" r="14" fill="url(#bulbGlowWarm)"/>
+                <circle cx="186" cy="228" r="3.8" fill="#ffffff"/>
+            </g>
+
+            <!-- Estrella en la punta -->
+            <polygon class="star-top" points="120,8 125,20 138,20 128,28 131,40 120,33 109,40 112,28 102,20 115,20" fill="#ffd700" stroke="#fff3a1" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <canvas id="snowCanvas"></canvas>
 
     <!-- FASE 1: REINA NAVIDEÑA -->
     <div class="stage" id="queenStage">
@@ -758,11 +1089,10 @@
             <div class="queen-container" id="tapArea">
                 <svg class="progress-ring" viewBox="0 0 240 240">
                     <defs>
-                        <!-- Aro de progreso Blanco y Rojo vibrante -->
                         <linearGradient id="christmasGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="0%" stop-color="#ff3b3f" />
                             <stop offset="50%" stop-color="#ffd700" />
-                            <stop offset="100%" stop-color="#ff2a30" />
+                            <stop offset="100%" stop-color="#b31217" />
                         </linearGradient>
                     </defs>
                     <circle class="progress-ring__circle-bg" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
@@ -830,7 +1160,7 @@
             <div class="letter-row">
                 <div class="polaroid left-pic">
                     <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
-                    <span>Kenneth y Mamá</span>
+                    <span>Con amor ❤️</span>
                 </div>
 
                 <div class="mini-card-slot">
@@ -883,7 +1213,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
-        /* --- VOLVER TRANSPARENTE EL FONDO BLANCO DE REINA.PNG SIN PARPADEO --- */
+        /* --- VOLVER TRANSPARENTE EL FONDO BLANCO DE REINA.PNG --- */
         (function makeQueenTransparent() {
             const img = new Image();
             img.src = 'reina.png';
@@ -909,7 +1239,7 @@
             };
         })();
 
-        /* --- EFECTO DE NIEVE CAYENDO --- */
+        /* --- COPOS DE NIEVE SUAVES SOBRE FONDO BLANCO --- */
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -920,13 +1250,14 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const snowflakes = Array.from({ length: 85 }, () => ({
+        const snowflakes = Array.from({ length: 70 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 3.5 + 1.2,
-            speedY: Math.random() * 1.2 + 0.4,
+            r: Math.random() * 3.2 + 1.2,
+            speedY: Math.random() * 1.1 + 0.35,
             speedX: Math.random() * 0.6 - 0.3,
-            opacity: Math.random() * 0.75 + 0.25
+            opacity: Math.random() * 0.45 + 0.25,
+            isGold: Math.random() > 0.65
         }));
 
         function drawSnow() {
@@ -934,7 +1265,9 @@
             for (let f of snowflakes) {
                 ctx.beginPath();
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.fillStyle = f.isGold
+                    ? `rgba(225, 175, 45, ${f.opacity})`
+                    : `rgba(215, 185, 190, ${f.opacity})`;
                 ctx.fill();
 
                 f.y += f.speedY;
@@ -992,12 +1325,12 @@
         function setProgress(percent) {
             const offset = circumference - (percent / 100) * circumference;
             progressCircle.style.strokeDashoffset = offset;
-            const maxImgHeight = window.innerWidth <= 520 ? 120 : 158;
+            const maxImgHeight = window.innerWidth <= 520 ? 118 : 158;
             fillMask.style.height = `${(percent / 100) * maxImgHeight}px`;
         }
 
         function spawnHeart(x, y) {
-            const icons = ['❄️', '🎄', '❤️', '👑', '✨', '🤍', '❤️'];
+            const icons = ['❄️', '🎄', '❤️', '👑', '✨', '🎀', '❤️'];
             const heart = document.createElement('div');
             heart.className = 'floating-heart';
             heart.textContent = icons[Math.floor(Math.random() * icons.length)];
@@ -1035,7 +1368,7 @@
                 confetti({
                     particleCount: 85,
                     spread: 70,
-                    colors: ['#ffffff', '#ff2a30', '#ffd700'],
+                    colors: ['#d42426', '#ffd700', '#2ecc71', '#ff6b6b'],
                     origin: { y: 0.6 }
                 });
 
@@ -1085,7 +1418,7 @@
             confetti({
                 particleCount: 95,
                 spread: 85,
-                colors: ['#ffffff', '#ff2a30', '#ffd700'],
+                colors: ['#d42426', '#ffd700', '#2ecc71', '#ff6b6b'],
                 origin: { y: 0.55 }
             });
 
