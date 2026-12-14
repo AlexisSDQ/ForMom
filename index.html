@@ -68,7 +68,7 @@
             to { opacity: 1; transform: scale(1.1); }
         }
 
-        /* FASE 1: REINA NAVIDEÑA */
+        /* FASE 1: REINA NAVIDEÑA + MICHIS NAVIDEÑOS */
         .stage {
             position: relative;
             z-index: 10;
@@ -76,6 +76,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
+            max-width: 560px;
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
@@ -89,20 +90,122 @@
         .instruction {
             font-size: 1rem;
             color: #f8e5b8;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             letter-spacing: 0.5px;
             text-shadow: 0 2px 8px rgba(0,0,0,0.4);
             animation: pulse 2s infinite;
         }
 
+        /* Fila central que contiene Gato 1 + Reina + Gato 2 */
+        .center-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Marcos de los gatitos con movimiento inclinado izquierda-derecha */
+        .pet-ornament {
+            position: relative;
+            width: 96px;
+            background: linear-gradient(180deg, #fffdf9 0%, #f7ebd4 100%);
+            padding: 5px 5px 14px 5px;
+            border-radius: 14px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+            transform-origin: top center;
+        }
+
+        .pet-left {
+            animation: swayLeftRight 3.2s infinite ease-in-out;
+        }
+
+        .pet-right {
+            animation: swayLeftRight 3.2s infinite ease-in-out reverse;
+        }
+
+        @keyframes swayLeftRight {
+            0%, 100% {
+                transform: rotate(-9deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(9deg) translateY(-4px);
+            }
+        }
+
+        .pet-ornament img {
+            width: 100%;
+            height: 86px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            border: 1px solid rgba(212, 36, 38, 0.3);
+        }
+
+        .pet-pin {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        .pet-tag {
+            display: block;
+            font-family: 'Kalam', cursive;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #b31217;
+            margin-top: 3px;
+            line-height: 1;
+        }
+
+        /* Ajuste responsivo para pantallas muy angostas */
+        @media (max-width: 420px) {
+            .center-showcase {
+                gap: 6px;
+            }
+            .pet-ornament {
+                width: 74px;
+                padding: 4px 4px 10px 4px;
+            }
+            .pet-ornament img {
+                height: 66px;
+            }
+            .queen-container {
+                width: 195px !important;
+                height: 195px !important;
+            }
+            .progress-ring {
+                width: 195px !important;
+                height: 195px !important;
+            }
+            .emoji-wrapper {
+                font-size: 96px !important;
+                width: 120px !important;
+                height: 120px !important;
+            }
+            .santa-hat-svg {
+                width: 54px !important;
+                height: 54px !important;
+                top: -10px !important;
+                right: 8px !important;
+            }
+        }
+
         .queen-container {
             position: relative;
-            width: 240px;
-            height: 240px;
+            width: 225px;
+            height: 225px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            flex-shrink: 0;
             transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
@@ -114,6 +217,8 @@
             position: absolute;
             top: 0;
             left: 0;
+            width: 100%;
+            height: 100%;
             transform: rotate(-90deg);
         }
 
@@ -129,17 +234,17 @@
 
         .holly-badge {
             position: absolute;
-            bottom: 4px;
-            font-size: 32px;
+            bottom: 2px;
+            font-size: 28px;
             z-index: 15;
         }
 
         .emoji-wrapper {
             position: relative;
-            font-size: 120px;
+            font-size: 112px;
             line-height: 1;
-            width: 150px;
-            height: 150px;
+            width: 140px;
+            height: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -147,10 +252,10 @@
 
         .santa-hat-svg {
             position: absolute;
-            top: -14px;
-            right: 12px;
-            width: 68px;
-            height: 68px;
+            top: -12px;
+            right: 10px;
+            width: 64px;
+            height: 64px;
             transform: rotate(22deg);
             z-index: 12;
             transition: transform 0.3s ease;
@@ -162,12 +267,12 @@
 
         .sparkle {
             position: absolute;
-            font-size: 20px;
+            font-size: 18px;
             animation: twinkle 1.8s infinite ease-in-out;
         }
-        .s1 { top: 15px; left: 10px; animation-delay: 0s; }
-        .s2 { top: 25px; right: 5px; animation-delay: 0.6s; }
-        .s3 { bottom: 20px; left: 12px; animation-delay: 1.2s; }
+        .s1 { top: 12px; left: 8px; animation-delay: 0s; }
+        .s2 { top: 22px; right: 4px; animation-delay: 0.6s; }
+        .s3 { bottom: 18px; left: 10px; animation-delay: 1.2s; }
 
         @keyframes twinkle {
             0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; }
@@ -186,7 +291,7 @@
         }
 
         .counter {
-            margin-top: 12px;
+            margin-top: 14px;
             font-size: 0.9rem;
             font-weight: 600;
             color: #ffd700;
@@ -197,8 +302,8 @@
         }
 
         .phrase-box {
-            min-height: 115px;
-            margin-top: 22px;
+            min-height: 110px;
+            margin-top: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -207,7 +312,7 @@
         }
 
         .phrase-text {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: #ffffff;
             text-shadow: 0 2px 12px rgba(212, 36, 38, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
@@ -534,7 +639,6 @@
             align-items: center;
         }
 
-        /* Mini cartita con scroll interno suave */
         .mini-letter {
             width: 100%;
             max-height: 185px;
@@ -695,39 +799,56 @@
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
 
-    <!-- FASE 1: REINA NAVIDEÑA (12 TOQUES) -->
+    <!-- FASE 1: REINA NAVIDEÑA + GATITOS CON MOVIMIENTO -->
     <div class="stage" id="queenStage">
         <p class="instruction" id="instruction">Toca a la reina navideña 12 veces 🎄✨</p>
 
-        <div class="queen-container" id="tapArea">
-            <svg class="progress-ring" width="240" height="240">
-                <defs>
-                    <linearGradient id="christmasGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffd700" />
-                        <stop offset="50%" stop-color="#ff3b3f" />
-                        <stop offset="100%" stop-color="#2ecc71" />
-                    </linearGradient>
-                </defs>
-                <circle class="progress-ring__circle-bg" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
-                <circle class="progress-ring__circle" id="progressCircle" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
-            </svg>
-
-            <div class="emoji-wrapper">
-                <svg class="santa-hat-svg" viewBox="0 0 100 100">
-                    <path d="M18 72 C22 30, 58 15, 82 42 C72 45, 65 55, 68 72 Z" fill="#d42426"/>
-                    <circle cx="84" cy="44" r="10" fill="#ffffff"/>
-                    <rect x="12" y="66" width="62" height="16" rx="8" fill="#ffffff"/>
-                </svg>
-
-                <span class="sparkle s1">✨</span>
-                <span class="sparkle s2">🌟</span>
-                <span class="sparkle s3">❄️</span>
-
-                <span class="emoji-empty">👸</span>
-                <span class="emoji-filled" id="emojiFilled">👸</span>
+        <div class="center-showcase">
+            <!-- Gatito 1 (Izquierda) -->
+            <div class="pet-ornament pet-left">
+                <span class="pet-pin">🔔</span>
+                <img src="gato1.jpg" alt="Michi Reno">
+                <span class="pet-tag">Feliz Navidad 🦌</span>
             </div>
 
-            <div class="holly-badge">🎄</div>
+            <!-- Reina en el centro -->
+            <div class="queen-container" id="tapArea">
+                <svg class="progress-ring" viewBox="0 0 240 240">
+                    <defs>
+                        <linearGradient id="christmasGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffd700" />
+                            <stop offset="50%" stop-color="#ff3b3f" />
+                            <stop offset="100%" stop-color="#2ecc71" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-ring__circle-bg" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
+                    <circle class="progress-ring__circle" id="progressCircle" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
+                </svg>
+
+                <div class="emoji-wrapper">
+                    <svg class="santa-hat-svg" viewBox="0 0 100 100">
+                        <path d="M18 72 C22 30, 58 15, 82 42 C72 45, 65 55, 68 72 Z" fill="#d42426"/>
+                        <circle cx="84" cy="44" r="10" fill="#ffffff"/>
+                        <rect x="12" y="66" width="62" height="16" rx="8" fill="#ffffff"/>
+                    </svg>
+
+                    <span class="sparkle s1">✨</span>
+                    <span class="sparkle s2">🌟</span>
+                    <span class="sparkle s3">❄️</span>
+
+                    <span class="emoji-empty">👸</span>
+                    <span class="emoji-filled" id="emojiFilled">👸</span>
+                </div>
+
+                <div class="holly-badge">🎄</div>
+            </div>
+
+            <!-- Gatito 2 (Derecha) -->
+            <div class="pet-ornament pet-right">
+                <span class="pet-pin">🎀</span>
+                <img src="gato2.jpg" alt="Michi Santa">
+                <span class="pet-tag">Jo Jo Jo 🎅</span>
+            </div>
         </div>
 
         <div class="counter" id="counter">0 / 12</div>
@@ -768,7 +889,6 @@
             <!-- FILA 1: Imagen Alexis + Pestaña derecha "Alexis" -->
             <div class="letter-row">
                 <div class="polaroid left-pic">
-                    <!-- Sube la imagen de Alexis como alexis.jpg en GitHub -->
                     <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
                     <span>Con amor ❤️</span>
                 </div>
@@ -810,7 +930,6 @@
                 </div>
 
                 <div class="polaroid right-pic">
-                    <!-- Sube la imagen de Mafe como mafe.jpg en GitHub -->
                     <img id="img2" src="mafe.jpg" alt="Suegrita y Mafe">
                     <span>Suegrita & Mafe 🔴🔵</span>
                 </div>
