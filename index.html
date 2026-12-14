@@ -409,7 +409,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 24px 16px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.6s ease;
@@ -425,13 +425,13 @@
         .real-letter {
             position: relative;
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
             background-color: #fdf8ee;
             background-image: 
                 linear-gradient(90deg, transparent 28px, rgba(212, 36, 38, 0.22) 28px, rgba(212, 36, 38, 0.22) 30px, transparent 30px),
                 repeating-linear-gradient(transparent, transparent 27px, rgba(160, 140, 110, 0.18) 28px);
             border-radius: 12px;
-            padding: 26px 18px 22px 18px;
+            padding: 26px 16px 20px 16px;
             box-shadow: 
                 0 25px 60px rgba(0, 0, 0, 0.65),
                 inset 0 0 35px rgba(210, 180, 140, 0.35);
@@ -467,7 +467,7 @@
 
         .letter-header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             padding-top: 6px;
         }
 
@@ -484,15 +484,15 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 22px;
-            min-height: 135px;
+            margin-bottom: 20px;
+            min-height: 155px;
         }
 
         .polaroid {
-            width: 118px;
+            width: 115px;
             flex-shrink: 0;
             background: #fff;
-            padding: 6px 6px 18px 6px;
+            padding: 6px 6px 16px 6px;
             border-radius: 4px;
             box-shadow: 0 6px 15px rgba(0,0,0,0.18);
             border: 1px solid #eadbc8;
@@ -509,8 +509,9 @@
 
         .polaroid img {
             width: 100%;
-            height: 102px;
+            height: 105px;
             object-fit: cover;
+            object-position: center;
             border-radius: 2px;
             display: block;
             background: #f0e6d6;
@@ -528,25 +529,46 @@
         .mini-card-slot {
             position: relative;
             flex: 1;
-            min-height: 125px;
+            min-height: 150px;
             display: flex;
             align-items: center;
         }
 
+        /* Mini cartita con scroll interno suave para textos largos */
         .mini-letter {
             width: 100%;
+            max-height: 185px;
+            overflow-y: auto;
             background: #fffdf8;
             border: 1.5px dashed #d4af37;
             border-radius: 10px;
-            padding: 12px 12px;
+            padding: 10px 11px;
             box-shadow: 0 6px 18px rgba(139, 90, 43, 0.18);
             font-family: 'Kalam', cursive;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             line-height: 1.38;
             color: #3d2c24;
             opacity: 0;
             pointer-events: none;
             transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: text;
+        }
+
+        .mini-letter p {
+            margin-bottom: 8px;
+        }
+
+        .mini-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .mini-letter::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .mini-letter::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.6);
+            border-radius: 4px;
         }
 
         .mini-letter.from-right {
@@ -570,11 +592,10 @@
         .mini-letter-title {
             font-weight: 700;
             color: #b31217;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            padding-bottom: 3px;
         }
 
         .pull-tab {
@@ -584,21 +605,21 @@
             background: linear-gradient(135deg, #d42426 0%, #9e1114 100%);
             color: #fff;
             border: 2px solid #ffd700;
-            padding: 8px 14px;
+            padding: 8px 13px;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0,0,0,0.28);
             z-index: 25;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             transition: all 0.35s ease;
         }
 
         .pull-tab.right-edge {
-            right: -28px;
+            right: -24px;
             border-radius: 14px 4px 4px 14px;
             animation: nudgeLeft 1.6s infinite ease-in-out;
         }
@@ -609,7 +630,7 @@
         }
 
         .pull-tab.left-edge {
-            left: -28px;
+            left: -24px;
             border-radius: 4px 14px 14px 4px;
             background: linear-gradient(135deg, #1e5631 0%, #133b20 100%);
             animation: nudgeRight 1.6s infinite ease-in-out;
@@ -628,7 +649,7 @@
 
         .letter-footer {
             text-align: center;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .close-btn {
@@ -744,10 +765,11 @@
                 <h2>Para la mejor mamá 🎄❤️</h2>
             </div>
 
-            <!-- FILA 1: Imagen izquierda + Pestaña derecha "Alexis" que abre mini cartita -->
+            <!-- FILA 1: Imagen Alexis + Pestaña derecha "Alexis" -->
             <div class="letter-row">
                 <div class="polaroid left-pic">
-                    <img id="img1" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=300&q=80" alt="Foto 1">
+                    <!-- Sube la imagen de Alexis como alexis.jpg en GitHub -->
+                    <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
                     <span>Con amor ❤️</span>
                 </div>
 
@@ -765,7 +787,7 @@
                 </button>
             </div>
 
-            <!-- FILA 2: Pestaña izquierda "Mafe" que abre mini cartita + Imagen abajo -->
+            <!-- FILA 2: Pestaña izquierda "Mafe" + Imagen Mafe -->
             <div class="letter-row">
                 <button class="pull-tab left-edge" id="tabMafe">
                     Mafe ▶
@@ -774,15 +796,21 @@
                 <div class="mini-card-slot">
                     <div class="mini-letter from-left" id="miniLetterMafe">
                         <div class="mini-letter-title">De: Mafe 💖</div>
-                        <p id="textMafe">
-                            (Aquí irá el texto especial de Mafe cuando me lo pases...) 🌸
-                        </p>
+                        <p>Holiii, mucho gusto, mi nombre es María Fernanda, la novia de su hijo Kenneth ❤️</p>
+                        <p>Cuando finalmente nos podamos ver en persona, quisiera llevarme muy bien con usted. Su hijo habla muy bien de usted y pienso que es una mujer muy linda, tanto como persona como en apariencia.</p>
+                        <p>De verdad le doy las gracias por haber tenido a un hombre tan bueno como su hijo, Kenneth Alexis.</p>
+                        <p>Aunque no puedo tener el placer de estar con usted esta Navidad, quisiera conocerla en persona, seguramente nos llevaremos muy bien.</p>
+                        <p>Soy un poquito tímida al principio, pero con quienes de verdad me importan, soy muy buena. Espero caerle bien en el futuro, yo de verdad con él quiero algo serio porque él es muy buen hombre.</p>
+                        <p>La quiero mucho, suegrita, sé que nos llevaremos bien.</p>
+                        <p>Nunca he tenido un equipo que me guste, pero del equipo de ustedes sí, su hijo me habla mucho de él y ese sí me gustó. Más adelante en un futuro me invita al estadio, ¿sí, suegrita? 🔴🔵💖</p>
+                        <p>Gracias por prestarme a su hijo, lo cuido con mucho amor. Feliz Navidad, mi suegrita hermosa.</p>
                     </div>
                 </div>
 
                 <div class="polaroid right-pic">
-                    <img id="img2" src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=300&q=80" alt="Foto 2">
-                    <span>Siempre juntos 🎄</span>
+                    <!-- Sube la imagen que enviaste como mafe.jpg en GitHub -->
+                    <img id="img2" src="mafe.jpg" alt="Suegrita y Mafe">
+                    <span>Suegrita & Mafe 🔴🔵</span>
                 </div>
             </div>
 
@@ -1010,4 +1038,3 @@
     </script>
 </body>
 </html>
-
