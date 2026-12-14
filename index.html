@@ -29,7 +29,6 @@
             position: relative;
         }
 
-        /* Lienzo de nieve */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -40,7 +39,6 @@
             z-index: 1;
         }
 
-        /* Luces navideñas superiores */
         .lights-bar {
             position: fixed;
             top: -5px;
@@ -68,7 +66,7 @@
             to { opacity: 1; transform: scale(1.12); }
         }
 
-        /* FASE 1: REINA NAVIDEÑA + MICHIS NAVIDEÑOS */
+        /* FASE 1: REINA NAVIDEÑA + MICHIS */
         .stage {
             position: relative;
             z-index: 10;
@@ -96,7 +94,6 @@
             animation: pulse 2s infinite;
         }
 
-        /* Fila central que contiene Gato 1 + Reina + Gato 2 */
         .center-showcase {
             display: flex;
             align-items: center;
@@ -106,7 +103,6 @@
             position: relative;
         }
 
-        /* Marcos de los gatitos MÁS GRANDES con movimiento inclinado izquierda-derecha */
         .pet-ornament {
             position: relative;
             width: 138px;
@@ -119,21 +115,12 @@
             transform-origin: top center;
         }
 
-        .pet-left {
-            animation: swayLeftRight 3.2s infinite ease-in-out;
-        }
-
-        .pet-right {
-            animation: swayLeftRight 3.2s infinite ease-in-out reverse;
-        }
+        .pet-left { animation: swayLeftRight 3.2s infinite ease-in-out; }
+        .pet-right { animation: swayLeftRight 3.2s infinite ease-in-out reverse; }
 
         @keyframes swayLeftRight {
-            0%, 100% {
-                transform: rotate(-8deg) translateY(0px);
-            }
-            50% {
-                transform: rotate(8deg) translateY(-5px);
-            }
+            0%, 100% { transform: rotate(-8deg) translateY(0px); }
+            50% { transform: rotate(8deg) translateY(-5px); }
         }
 
         .pet-ornament img {
@@ -164,10 +151,11 @@
             line-height: 1;
         }
 
+        /* BOTÓN CIRCULAR DE LA REINA QUE SE LLENA */
         .queen-container {
             position: relative;
-            width: 230px;
-            height: 230px;
+            width: 235px;
+            height: 235px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -206,50 +194,50 @@
             z-index: 15;
         }
 
-        /* Contenedor de la princesa tierna */
+        /* Círculo interior con la ilustración de la reina */
         .emoji-wrapper {
             position: relative;
-            width: 145px;
-            height: 145px;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
         }
 
         .princess-img {
             position: absolute;
-            width: 132px;
-            height: 132px;
+            width: 162px;
+            height: 162px;
             object-fit: contain;
             pointer-events: none;
+            /* Mezcla el fondo blanco de la imagen suavemente */
+            mix-blend-mode: multiply;
         }
 
-        /* Versión base tierna en tono pastel suave (nada oscura ni turbia) */
+        /* Fondo circular claro dentro del anillo para que el blend-mode quede perfecto */
+        .emoji-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fffdf9 60%, #f3e6d3 100%);
+            z-index: 0;
+        }
+
         .princess-soft {
-            opacity: 0.42;
-            filter: saturate(0.55) brightness(1.15);
+            z-index: 1;
+            opacity: 0.32;
+            filter: saturate(0.35);
         }
 
-        /* Versión a todo color que se va llenando */
         .princess-filled {
+            z-index: 2;
             clip-path: inset(100% 0 0 0);
             transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            filter: saturate(1.15) brightness(1.04);
-        }
-
-        .santa-hat-svg {
-            position: absolute;
-            top: -10px;
-            right: 8px;
-            width: 64px;
-            height: 64px;
-            transform: rotate(22deg);
-            z-index: 12;
-            transition: transform 0.3s ease;
-        }
-
-        .queen-container:active .santa-hat-svg {
-            transform: rotate(32deg) scale(1.08);
+            filter: saturate(1.1);
         }
 
         .sparkle {
@@ -258,45 +246,22 @@
             animation: twinkle 1.8s infinite ease-in-out;
             z-index: 14;
         }
-        .s1 { top: 12px; left: 6px; animation-delay: 0s; }
-        .s2 { top: 22px; right: 2px; animation-delay: 0.6s; }
-        .s3 { bottom: 16px; left: 8px; animation-delay: 1.2s; }
+        .s1 { top: 22px; left: 22px; animation-delay: 0s; }
+        .s2 { top: 28px; right: 20px; animation-delay: 0.6s; }
+        .s3 { bottom: 26px; left: 24px; animation-delay: 1.2s; }
 
         @keyframes twinkle {
             0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.55; }
             50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
         }
 
-        /* Ajuste responsivo para pantallas de celular */
         @media (max-width: 520px) {
-            .center-showcase {
-                gap: 8px;
-            }
-            .pet-ornament {
-                width: 102px;
-                padding: 5px 5px 12px 5px;
-            }
-            .pet-ornament img {
-                height: 94px;
-            }
-            .queen-container {
-                width: 175px;
-                height: 175px;
-            }
-            .emoji-wrapper {
-                width: 112px;
-                height: 112px;
-            }
-            .princess-img {
-                width: 102px;
-                height: 102px;
-            }
-            .santa-hat-svg {
-                width: 50px;
-                height: 50px;
-                top: -8px;
-                right: 4px;
-            }
+            .center-showcase { gap: 8px; }
+            .pet-ornament { width: 102px; padding: 5px 5px 12px 5px; }
+            .pet-ornament img { height: 94px; }
+            .queen-container { width: 180px; height: 180px; }
+            .emoji-wrapper { width: 134px; height: 134px; }
+            .princess-img { width: 124px; height: 124px; }
         }
 
         .counter {
@@ -482,16 +447,12 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.25);
         }
 
-        .gift-box-wrapper.opened {
-            animation: none;
-        }
-
+        .gift-box-wrapper.opened { animation: none; }
         .gift-box-wrapper.opened .gift-lid {
             transform: translateY(-130px) rotate(-25deg) scale(0.8);
             opacity: 0;
         }
 
-        /* EXPLOSIÓN DE FLORES DESDE EL REGALO */
         .burst-flower {
             position: fixed;
             font-size: 32px;
@@ -501,20 +462,12 @@
         }
 
         @keyframes flowerFly {
-            0% {
-                transform: translate(0, 0) scale(0.3) rotate(0deg);
-                opacity: 1;
-            }
-            75% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
-                opacity: 0;
-            }
+            0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); opacity: 0; }
         }
 
-        /* FASE 3: CARTITA REAL CON TEXTURA DE PAPEL Y PESTAÑAS DESLIZABLES */
+        /* FASE 3: CARTITA REAL */
         .modal {
             position: fixed;
             inset: 0;
@@ -531,10 +484,7 @@
             overflow-y: auto;
         }
 
-        .modal.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal.open { opacity: 1; pointer-events: auto; }
 
         .real-letter {
             position: relative;
@@ -546,9 +496,7 @@
                 repeating-linear-gradient(transparent, transparent 27px, rgba(160, 140, 110, 0.18) 28px);
             border-radius: 12px;
             padding: 26px 16px 20px 16px;
-            box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.65),
-                inset 0 0 35px rgba(210, 180, 140, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 35px rgba(210, 180, 140, 0.35);
             border: 1px solid #e6d5b8;
             color: #3d2c24;
             text-align: left;
@@ -557,9 +505,7 @@
             overflow: visible;
         }
 
-        .modal.open .real-letter {
-            transform: translateY(0) scale(1) rotate(0deg);
-        }
+        .modal.open .real-letter { transform: translateY(0) scale(1) rotate(0deg); }
 
         .wax-seal {
             position: absolute;
@@ -602,7 +548,6 @@
             min-height: 175px;
         }
 
-        /* Polaroids dentro de la carta también más grandes */
         .polaroid {
             width: 138px;
             flex-shrink: 0;
@@ -614,13 +559,8 @@
             z-index: 5;
         }
 
-        .polaroid.left-pic {
-            transform: rotate(-3deg);
-        }
-
-        .polaroid.right-pic {
-            transform: rotate(3deg);
-        }
+        .polaroid.left-pic { transform: rotate(-3deg); }
+        .polaroid.right-pic { transform: rotate(3deg); }
 
         .polaroid img {
             width: 100%;
@@ -649,7 +589,6 @@
             align-items: center;
         }
 
-        /* Mini cartita con scroll interno suave */
         .mini-letter {
             width: 100%;
             max-height: 195px;
@@ -669,40 +608,16 @@
             user-select: text;
         }
 
-        .mini-letter p {
-            margin-bottom: 8px;
-        }
+        .mini-letter p { margin-bottom: 8px; }
+        .mini-letter p:last-child { margin-bottom: 0; }
+        .mini-letter::-webkit-scrollbar { width: 4px; }
+        .mini-letter::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.6); border-radius: 4px; }
 
-        .mini-letter p:last-child {
-            margin-bottom: 0;
-        }
+        .mini-letter.from-right { transform: translateX(45px) scale(0.92); }
+        .mini-letter.from-right.open { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
 
-        .mini-letter::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .mini-letter::-webkit-scrollbar-thumb {
-            background: rgba(212, 175, 55, 0.6);
-            border-radius: 4px;
-        }
-
-        .mini-letter.from-right {
-            transform: translateX(45px) scale(0.92);
-        }
-        .mini-letter.from-right.open {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateX(0) scale(1);
-        }
-
-        .mini-letter.from-left {
-            transform: translateX(-45px) scale(0.92);
-        }
-        .mini-letter.from-left.open {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateX(0) scale(1);
-        }
+        .mini-letter.from-left { transform: translateX(-45px) scale(0.92); }
+        .mini-letter.from-left.open { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
 
         .mini-letter-title {
             font-weight: 700;
@@ -762,10 +677,7 @@
             transform: translateY(-50%) scale(0.9);
         }
 
-        .letter-footer {
-            text-align: center;
-            margin-top: 6px;
-        }
+        .letter-footer { text-align: center; margin-top: 6px; }
 
         .close-btn {
             background: #8c6239;
@@ -800,29 +712,27 @@
 </head>
 <body>
 
-    <!-- Nieve cayendo -->
     <canvas id="snowCanvas"></canvas>
 
-    <!-- Luces navideñas arriba -->
     <div class="lights-bar">
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
 
-    <!-- FASE 1: REINA NAVIDEÑA + GATITOS CON MOVIMIENTO -->
+    <!-- FASE 1: REINA NAVIDEÑA QUE SE LLENA AL APLASTAR 12 VECES -->
     <div class="stage" id="queenStage">
         <p class="instruction" id="instruction">Toca a la reina navideña 12 veces 🎄✨</p>
 
         <div class="center-showcase">
-            <!-- Gatito 1 (Izquierda) -->
+            <!-- Gatito 1 -->
             <div class="pet-ornament pet-left">
                 <span class="pet-pin">🔔</span>
                 <img src="gato1.jpg" alt="Michi Reno">
                 <span class="pet-tag">Feliz Navidad 🦌</span>
             </div>
 
-            <!-- Reina en el centro -->
+            <!-- Reina interactiva (12 toques) -->
             <div class="queen-container" id="tapArea">
                 <svg class="progress-ring" viewBox="0 0 240 240">
                     <defs>
@@ -836,26 +746,20 @@
                     <circle class="progress-ring__circle" id="progressCircle" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
                 </svg>
 
+                <span class="sparkle s1">✨</span>
+                <span class="sparkle s2">🌟</span>
+                <span class="sparkle s3">❄️</span>
+
                 <div class="emoji-wrapper">
-                    <svg class="santa-hat-svg" viewBox="0 0 100 100">
-                        <path d="M18 72 C22 30, 58 15, 82 42 C72 45, 65 55, 68 72 Z" fill="#d42426"/>
-                        <circle cx="84" cy="44" r="10" fill="#ffffff"/>
-                        <rect x="12" y="66" width="62" height="16" rx="8" fill="#ffffff"/>
-                    </svg>
-
-                    <span class="sparkle s1">✨</span>
-                    <span class="sparkle s2">🌟</span>
-                    <span class="sparkle s3">❄️</span>
-
-                    <!-- Ilustración kawaii tierna de la princesa -->
-                    <img class="princess-img princess-soft" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f478.svg" alt="Princesa">
-                    <img class="princess-img princess-filled" id="emojiFilled" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f478.svg" alt="Princesa">
+                    <!-- Guarda la imagen de la reina como reina.png en GitHub -->
+                    <img class="princess-img princess-soft" src="reina.png" alt="Reina">
+                    <img class="princess-img princess-filled" id="emojiFilled" src="reina.png" alt="Reina">
                 </div>
 
                 <div class="holly-badge">🎄</div>
             </div>
 
-            <!-- Gatito 2 (Derecha) -->
+            <!-- Gatito 2 -->
             <div class="pet-ornament pet-right">
                 <span class="pet-pin">🎀</span>
                 <img src="gato2.jpg" alt="Michi Santa">
@@ -902,7 +806,7 @@
             <div class="letter-row">
                 <div class="polaroid left-pic">
                     <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
-                    <span>Kenneth y Mamá ❤️</span>
+                    <span>Con amor ❤️</span>
                 </div>
 
                 <div class="mini-card-slot">
