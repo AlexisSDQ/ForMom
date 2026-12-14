@@ -18,7 +18,6 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* Fondo blanco cálido tipo salón navideño luminoso */
             background: radial-gradient(circle at center, #ffffff 0%, #fdf6f5 60%, #f3e4e2 100%);
             min-height: 100vh;
             display: flex;
@@ -32,7 +31,6 @@
             position: relative;
         }
 
-        /* Lienzo de nieve sutil sobre fondo blanco */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -86,7 +84,6 @@
             overflow: hidden;
         }
 
-        /* Piso cálido sutil abajo */
         .floor-line {
             position: absolute;
             bottom: 0;
@@ -108,15 +105,35 @@
             transition: all 0.4s ease;
         }
 
-        /* Fuego animado dentro de la chimenea */
+        /* Fuego grande dentro de la chimenea */
         .fire-flames {
-            transform-origin: 122px 195px;
+            transform-box: fill-box;
+            transform-origin: bottom center;
             animation: fireFlicker 0.85s infinite alternate ease-in-out;
         }
 
         .fire-flames-inner {
-            transform-origin: 122px 198px;
+            transform-box: fill-box;
+            transform-origin: bottom center;
             animation: fireFlicker 0.55s infinite alternate-reverse ease-in-out;
+        }
+
+        /* Llamitas exclusivas para las velas (sin desplazarse) */
+        .candle-flame {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: candleFlicker 0.65s infinite alternate ease-in-out;
+        }
+
+        .candle-flame-2 {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: candleFlicker 0.5s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes candleFlicker {
+            0% { transform: scaleY(0.92) scaleX(1.04); opacity: 0.88; }
+            100% { transform: scaleY(1.1) scaleX(0.94); opacity: 1; }
         }
 
         @keyframes fireFlicker {
@@ -134,7 +151,6 @@
             to { opacity: 0.8; }
         }
 
-        /* Chispas del fuego */
         .ember {
             animation: emberRise 2s infinite ease-out;
         }
@@ -146,7 +162,7 @@
             100% { transform: translateY(-48px) translateX(8px) scale(0.2); opacity: 0; }
         }
 
-        /* ÁRBOL DE NAVIDAD CON LUCES REALES (Abajo a la derecha) */
+        /* ÁRBOL DE NAVIDAD CON LUCES REALES */
         .tree-wrap {
             position: absolute;
             bottom: 14px;
@@ -157,7 +173,6 @@
             transition: all 0.4s ease;
         }
 
-        /* Lucecitas estilo foco real */
         .real-bulb {
             animation: realTwinkle 1.6s infinite alternate ease-in-out;
         }
@@ -172,7 +187,8 @@
         }
 
         .star-top {
-            transform-origin: 120px 26px;
+            transform-box: fill-box;
+            transform-origin: center center;
             animation: starPulse 2s infinite alternate ease-in-out;
         }
 
@@ -181,7 +197,6 @@
             to { transform: scale(1.08); filter: drop-shadow(0 0 16px #ffea75); }
         }
 
-        /* Ajuste en celulares para que chimenea y árbol queden armoniosos en las esquinas */
         @media (max-width: 768px) {
             .fireplace-wrap {
                 width: 155px;
@@ -262,14 +277,28 @@
             50% { transform: rotate(8deg) translateY(-5px); }
         }
 
-        .pet-ornament img {
+        /* Contenedor interno para encuadrar bien las fotos */
+        .pet-photo-box {
             width: 100%;
             height: 124px;
+            border-radius: 11px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 36, 38, 0.25);
+        }
+
+        .pet-photo-box img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             object-position: center 25%;
-            border-radius: 11px;
             display: block;
-            border: 1px solid rgba(212, 36, 38, 0.25);
+        }
+
+        /* Encuadre enfocado en la carita y gorrito del segundo gatito */
+        .pet-photo-box.cat2-focus img {
+            object-position: 86% 35%;
+            transform: scale(1.22);
+            transform-origin: 85% 35%;
         }
 
         .pet-pin {
@@ -290,7 +319,7 @@
             line-height: 1;
         }
 
-        /* BOTÓN CIRCULAR DE LA REINA SOBRE FONDO BLANCO */
+        /* BOTÓN CIRCULAR DE LA REINA */
         .queen-container {
             position: relative;
             width: 235px;
@@ -404,7 +433,7 @@
         @media (max-width: 520px) {
             .center-showcase { gap: 8px; }
             .pet-ornament { width: 100px; padding: 5px 5px 12px 5px; }
-            .pet-ornament img { height: 92px; }
+            .pet-photo-box { height: 92px; }
             .queen-container { width: 178px; height: 178px; }
             .emoji-wrapper { width: 132px; height: 132px; }
             .princess-soft, .fill-mask, .princess-filled { width: 118px; }
@@ -874,16 +903,12 @@
     <div class="top-ribbon-container">
         <div class="ribbon-band"></div>
         <svg class="ribbon-bow-svg" viewBox="0 0 140 85">
-            <!-- Colas del lazo -->
             <path d="M62 42 L32 78 L46 74 L52 82 L68 45 Z" fill="#b31217"/>
             <path d="M78 42 L108 78 L94 74 L88 82 L72 45 Z" fill="#b31217"/>
-            <!-- Oreja izquierda -->
             <path d="M65 36 C35 8, 12 18, 16 42 C20 62, 48 54, 65 42 Z" fill="#e62e31" stroke="#990f12" stroke-width="2"/>
             <path d="M56 38 C38 22, 26 28, 28 40 C30 48, 46 44, 56 38 Z" fill="#ff5e62" opacity="0.5"/>
-            <!-- Oreja derecha -->
             <path d="M75 36 C105 8, 128 18, 124 42 C120 62, 92 54, 75 42 Z" fill="#e62e31" stroke="#990f12" stroke-width="2"/>
             <path d="M84 38 C102 22, 114 28, 112 40 C110 48, 94 44, 84 38 Z" fill="#ff5e62" opacity="0.5"/>
-            <!-- Nudo central con borde dorado -->
             <rect x="60" y="27" width="20" height="22" rx="6" fill="#c81d25" stroke="#ffd700" stroke-width="2"/>
         </svg>
     </div>
@@ -910,9 +935,7 @@
                 </linearGradient>
             </defs>
 
-            <!-- Estructura de ladrillos cálidos -->
             <rect x="25" y="75" width="200" height="155" rx="6" fill="#b84a39" stroke="#7d2c20" stroke-width="3"/>
-            <!-- Detalles de ladrillos -->
             <g fill="#9e3829" opacity="0.7">
                 <rect x="35" y="90" width="28" height="12" rx="2"/><rect x="70" y="90" width="32" height="12" rx="2"/>
                 <rect x="148" y="90" width="30" height="12" rx="2"/><rect x="184" y="90" width="28" height="12" rx="2"/>
@@ -921,38 +944,33 @@
                 <rect x="35" y="190" width="22" height="12" rx="2"/><rect x="190" y="190" width="24" height="12" rx="2"/>
             </g>
 
-            <!-- Repisa superior de madera -->
             <rect x="12" y="62" width="226" height="18" rx="5" fill="#6e3b23" stroke="#4a2514" stroke-width="2.5"/>
-            <!-- Base inferior -->
             <rect x="14" y="224" width="222" height="14" rx="4" fill="#6e3b23" stroke="#4a2514" stroke-width="2"/>
 
-            <!-- Guirnalda verde y moños en la repisa -->
             <path d="M22 80 Q65 96 125 80 Q185 96 228 80" fill="none" stroke="#1e6b34" stroke-width="9" stroke-linecap="round"/>
             <circle cx="48" cy="86" r="4" fill="#e62e31"/><circle cx="85" cy="87" r="4" fill="#ffd700"/>
             <circle cx="125" cy="81" r="5" fill="#e62e31"/><circle cx="165" cy="87" r="4" fill="#ffd700"/>
             <circle cx="202" cy="86" r="4" fill="#e62e31"/>
 
-            <!-- Velitas navideñas sobre la repisa -->
+            <!-- Velitas navideñas sobre la repisa con llama fija sobre la mecha -->
             <rect x="42" y="42" width="10" height="20" rx="2" fill="#fffdf5" stroke="#d4af37" stroke-width="1"/>
-            <ellipse cx="47" cy="37" rx="3" ry="5" fill="#ffae00" class="fire-flames"/>
-            <rect x="58" y="47" width="9" height="15" rx="2" fill="#e62e31"/>
-            <ellipse cx="62.5" cy="42" rx="2.5" ry="4.5" fill="#ffae00" class="fire-flames-inner"/>
+            <ellipse cx="47" cy="36" rx="3" ry="5.5" fill="#ff9d00" class="candle-flame"/>
+            <ellipse cx="47" cy="37" rx="1.5" ry="3" fill="#fff6a1" class="candle-flame"/>
 
-            <!-- Portarretrato y esferita sobre la repisa -->
+            <rect x="58" y="47" width="9" height="15" rx="2" fill="#e62e31"/>
+            <ellipse cx="62.5" cy="41.5" rx="2.6" ry="4.8" fill="#ff9d00" class="candle-flame-2"/>
+            <ellipse cx="62.5" cy="42.5" rx="1.3" ry="2.5" fill="#fff6a1" class="candle-flame-2"/>
+
             <rect x="182" y="38" width="24" height="24" rx="3" fill="#ffd700" stroke="#9e7b1c" stroke-width="1.5"/>
             <rect x="186" y="42" width="16" height="16" fill="#fff5f5"/>
             <text x="194" y="54" font-size="10" text-anchor="middle">🎄</text>
 
-            <!-- Interior oscuro de la chimenea -->
             <path d="M68 224 L68 135 Q68 108 125 108 Q182 108 182 135 L182 224 Z" fill="#261311" stroke="#4a2514" stroke-width="3"/>
-            <!-- Resplandor cálido del fuego -->
             <ellipse cx="125" cy="180" rx="52" ry="45" fill="url(#hearthLight)" class="fire-glow"/>
 
-            <!-- Troncos de leña -->
             <rect x="88" y="206" width="74" height="12" rx="6" transform="rotate(-8 125 212)" fill="#4e2a18"/>
             <rect x="92" y="208" width="68" height="11" rx="5" transform="rotate(10 125 212)" fill="#3b1e10"/>
 
-            <!-- Llamas animadas -->
             <g class="fire-flames">
                 <path d="M95 210 C88 182, 108 168, 112 146 C120 165, 130 155, 136 140 C145 162, 162 178, 152 210 Z" fill="url(#flameOuter)"/>
             </g>
@@ -960,12 +978,10 @@
                 <path d="M106 210 C104 192, 118 182, 124 166 C132 182, 144 190, 140 210 Z" fill="url(#flameInner)"/>
             </g>
 
-            <!-- Chispas subiendo -->
             <circle cx="115" cy="155" r="2" fill="#ffe600" class="ember"/>
             <circle cx="132" cy="162" r="1.8" fill="#ff9d00" class="ember e2"/>
             <circle cx="122" cy="148" r="1.5" fill="#ffffff" class="ember e3"/>
 
-            <!-- Calcetines navideños colgados -->
             <g transform="translate(76, 84)">
                 <path d="M0 0 L14 0 L14 22 C14 30, 2 32, 0 26 C-2 21, 4 18, 4 14 L0 14 Z" fill="#e62e31"/>
                 <rect x="-1" y="0" width="16" height="6" rx="2" fill="#ffffff"/>
@@ -976,7 +992,7 @@
             </g>
         </svg>
 
-        <!-- ÁRBOL DE NAVIDAD CON LUCECITAS QUE PARECEN VERDADERAS -->
+        <!-- ÁRBOL DE NAVIDAD CON LUCECITAS REALES -->
         <svg class="tree-wrap" viewBox="0 0 240 310">
             <defs>
                 <radialGradient id="bulbGlowWarm" cx="50%" cy="50%" r="50%">
@@ -991,22 +1007,18 @@
                 </linearGradient>
             </defs>
 
-            <!-- Maceta y tronco -->
             <rect x="104" y="255" width="32" height="28" fill="#5c3317"/>
             <path d="M88 278 L152 278 L144 305 L96 305 Z" fill="#b31217" stroke="#ffd700" stroke-width="2"/>
 
-            <!-- Capas frondosas del pino -->
             <path d="M120 155 L32 260 Q120 274 208 260 Z" fill="url(#pineGrad)"/>
             <path d="M120 110 L46 205 Q120 218 194 205 Z" fill="url(#pineGrad)"/>
             <path d="M120 68 L62 152 Q120 163 178 152 Z" fill="url(#pineGrad)"/>
             <path d="M120 34 L82 102 Q120 110 158 102 Z" fill="#2d8a47"/>
 
-            <!-- Guirnalda dorada en espiral -->
             <path d="M90 95 Q125 108 152 96" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
             <path d="M68 145 Q122 165 172 145" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
             <path d="M50 200 Q120 225 190 200" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
 
-            <!-- Esferas rojas y doradas -->
             <circle cx="95" cy="132" r="7" fill="#e62e31"/><circle cx="93" cy="130" r="2" fill="#ff9e9e"/>
             <circle cx="148" cy="128" r="7" fill="#ffd700"/><circle cx="146" cy="126" r="2" fill="#ffffff"/>
             <circle cx="78" cy="186" r="8" fill="#ffd700"/><circle cx="76" cy="184" r="2.2" fill="#ffffff"/>
@@ -1016,7 +1028,6 @@
             <circle cx="115" cy="246" r="8.5" fill="#ffd700"/>
             <circle cx="174" cy="242" r="8.5" fill="#ffd700"/>
 
-            <!-- LUCECITAS REALISTAS (Halo cálido + filamento blanco brillante) -->
             <g class="real-bulb rb-1">
                 <circle cx="112" cy="84" r="12" fill="url(#bulbGlowWarm)"/>
                 <circle cx="112" cy="84" r="3.2" fill="#ffffff"/>
@@ -1066,7 +1077,6 @@
                 <circle cx="186" cy="228" r="3.8" fill="#ffffff"/>
             </g>
 
-            <!-- Estrella en la punta -->
             <polygon class="star-top" points="120,8 125,20 138,20 128,28 131,40 120,33 109,40 112,28 102,20 115,20" fill="#ffd700" stroke="#fff3a1" stroke-width="1"/>
         </svg>
     </div>
@@ -1081,7 +1091,9 @@
             <!-- Gatito 1 -->
             <div class="pet-ornament pet-left">
                 <span class="pet-pin">🔔</span>
-                <img src="gato1.jpg" alt="Michi Reno">
+                <div class="pet-photo-box">
+                    <img src="gato1.jpg" alt="Michi Reno">
+                </div>
                 <span class="pet-tag">Feliz Navidad 🦌</span>
             </div>
 
@@ -1113,10 +1125,12 @@
                 <div class="holly-badge">🎄</div>
             </div>
 
-            <!-- Gatito 2 -->
+            <!-- Gatito 2 enfocado en su carita y gorrito -->
             <div class="pet-ornament pet-right">
                 <span class="pet-pin">🎀</span>
-                <img src="gato2.jpg" alt="Michi Santa">
+                <div class="pet-photo-box cat2-focus">
+                    <img src="gato2.jpg" alt="Michi Santa">
+                </div>
                 <span class="pet-tag">Jo Jo Jo 🎅</span>
             </div>
         </div>
@@ -1147,7 +1161,7 @@
         </div>
     </div>
 
-    <!-- FASE 3: CARTITA REAL CON FOTOS Y MINI CARTITAS DESLIZABLES -->
+    <!-- FASE 3: CARTITA REAL -->
     <div class="modal" id="modal">
         <div class="real-letter">
             <div class="wax-seal">👑</div>
@@ -1156,11 +1170,10 @@
                 <h2>Para la mejor mamá 🎄❤️</h2>
             </div>
 
-            <!-- FILA 1: Imagen Alexis + Pestaña derecha "Alexis" -->
             <div class="letter-row">
                 <div class="polaroid left-pic">
                     <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
-                    <span>Con amor ❤️</span>
+                    <span>Kenneth y Mamá ❤️</span>
                 </div>
 
                 <div class="mini-card-slot">
@@ -1179,7 +1192,6 @@
                 </button>
             </div>
 
-            <!-- FILA 2: Pestaña izquierda "Mafe" + Imagen Mafe -->
             <div class="letter-row">
                 <button class="pull-tab left-edge" id="tabMafe">
                     Mafe ▶
@@ -1201,7 +1213,7 @@
 
                 <div class="polaroid right-pic">
                     <img id="img2" src="mafe.jpg" alt="Suegrita y Mafe">
-                    <span>Suegrita & Mafe 🔴🔵</span>
+                    <span>Mafe & Seño Moni 💙❤️</span>
                 </div>
             </div>
 
@@ -1213,7 +1225,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
-        /* --- VOLVER TRANSPARENTE EL FONDO BLANCO DE REINA.PNG --- */
         (function makeQueenTransparent() {
             const img = new Image();
             img.src = 'reina.png';
@@ -1239,7 +1250,6 @@
             };
         })();
 
-        /* --- COPOS DE NIEVE SUAVES SOBRE FONDO BLANCO --- */
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -1284,7 +1294,6 @@
         }
         drawSnow();
 
-        /* --- LÓGICA DE LOS 12 TOQUES --- */
         const phrases = [
             "Ma 👑",
             "La mujer más fuerte",
@@ -1379,7 +1388,6 @@
             }
         });
 
-        /* --- EXPLOSIÓN DE FLORES DESDE EL REGALO --- */
         function burstFlowers() {
             const flowers = ['🌹', '🌸', '🌺', '🌻', '🌷', '💐', '🌼'];
             const rect = giftBox.getBoundingClientRect();
@@ -1409,7 +1417,6 @@
             }
         }
 
-        /* --- ABRIR EL REGALO AL TOCAR EL LAZO --- */
         function openGift() {
             if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
             giftBox.classList.add('opened');
@@ -1430,7 +1437,6 @@
         giftBow.addEventListener('click', openGift);
         document.querySelector('.gift-lid').addEventListener('click', openGift);
 
-        /* --- ABRIR / CERRAR MINI CARTITAS DESLIZABLES --- */
         const tabAlexis = document.getElementById('tabAlexis');
         const miniLetterAlexis = document.getElementById('miniLetterAlexis');
 
