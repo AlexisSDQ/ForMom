@@ -75,6 +75,64 @@
             z-index: 21;
         }
 
+        /* CARTELITO DE MÚSICA: SÍ / NO */
+        .music-widget {
+            position: fixed;
+            top: 46px;
+            right: 14px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #d42426;
+            border-radius: 24px;
+            padding: 5px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(150, 15, 20, 0.18);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #9e1114;
+        }
+
+        .music-label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .music-note-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .music-widget.playing .music-note-icon {
+            animation: musicBounce 0.9s infinite alternate ease-in-out;
+        }
+
+        @keyframes musicBounce {
+            from { transform: translateY(0) rotate(-8deg); }
+            to { transform: translateY(-3px) rotate(10deg); }
+        }
+
+        .music-btn {
+            border: 1.5px solid #d42426;
+            background: #ffffff;
+            color: #c81d25;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .music-btn.active {
+            background: linear-gradient(135deg, #e62e31 0%, #b31217 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(180, 20, 30, 0.3);
+        }
+
         /* ESCENA DE FONDO: CHIMENEA ENCENDIDA + ÁRBOL CON LUCES REALES */
         .living-room-bg {
             position: fixed;
@@ -94,7 +152,6 @@
             border-top: 2px solid rgba(180, 140, 115, 0.3);
         }
 
-        /* CHIMENEA NAVIDEÑA (Abajo a la izquierda) */
         .fireplace-wrap {
             position: absolute;
             bottom: 18px;
@@ -105,7 +162,6 @@
             transition: all 0.4s ease;
         }
 
-        /* Fuego grande dentro de la chimenea */
         .fire-flames {
             transform-box: fill-box;
             transform-origin: bottom center;
@@ -118,7 +174,6 @@
             animation: fireFlicker 0.55s infinite alternate-reverse ease-in-out;
         }
 
-        /* Llamitas exclusivas para las velas (sin desplazarse) */
         .candle-flame {
             transform-box: fill-box;
             transform-origin: bottom center;
@@ -162,7 +217,6 @@
             100% { transform: translateY(-48px) translateX(8px) scale(0.2); opacity: 0; }
         }
 
-        /* ÁRBOL DE NAVIDAD CON LUCES REALES */
         .tree-wrap {
             position: absolute;
             bottom: 14px;
@@ -212,6 +266,12 @@
                 bottom: 8px;
                 opacity: 0.82;
             }
+            .music-widget {
+                top: 42px;
+                right: 10px;
+                padding: 4px 10px;
+                font-size: 0.72rem;
+            }
         }
 
         /* FASE 1: REINA NAVIDEÑA + MICHIS */
@@ -223,7 +283,7 @@
             align-items: center;
             width: 100%;
             max-width: 680px;
-            margin-top: 38px;
+            margin-top: 52px;
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
@@ -267,6 +327,7 @@
             box-shadow: 0 10px 24px rgba(130, 15, 25, 0.18);
             flex-shrink: 0;
             transform-origin: top center;
+            cursor: zoom-in;
         }
 
         .pet-left { animation: swayLeftRight 3.2s infinite ease-in-out; }
@@ -277,7 +338,6 @@
             50% { transform: rotate(8deg) translateY(-5px); }
         }
 
-        /* Contenedor interno para encuadrar bien las fotos */
         .pet-photo-box {
             width: 100%;
             height: 124px;
@@ -294,7 +354,6 @@
             display: block;
         }
 
-        /* Encuadre enfocado en la carita y gorrito del segundo gatito */
         .pet-photo-box.cat2-focus img {
             object-position: 86% 35%;
             transform: scale(1.22);
@@ -733,6 +792,7 @@
         }
 
         .polaroid {
+            position: relative;
             width: 138px;
             flex-shrink: 0;
             background: #fff;
@@ -741,10 +801,13 @@
             box-shadow: 0 6px 15px rgba(150, 15, 20, 0.2);
             border: 1.5px solid #f2c6c8;
             z-index: 5;
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
         }
 
         .polaroid.left-pic { transform: rotate(-3deg); }
         .polaroid.right-pic { transform: rotate(3deg); }
+        .polaroid:hover { transform: scale(1.04) rotate(0deg); }
 
         .polaroid img {
             width: 100%;
@@ -764,6 +827,23 @@
             font-weight: 700;
             color: #b31217;
             margin-top: 4px;
+        }
+
+        .zoom-hint {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #c81d25;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            pointer-events: none;
         }
 
         .mini-card-slot {
@@ -878,6 +958,91 @@
             box-shadow: 0 4px 10px rgba(150, 15, 20, 0.3);
         }
 
+        /* VISOR DE IMÁGENES EN GRANDE CON BOTÓN X */
+        .image-viewer {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 5, 8, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 300;
+        }
+
+        .image-viewer.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .viewer-card {
+            position: relative;
+            background: #ffffff;
+            padding: 12px 12px 18px 12px;
+            border-radius: 16px;
+            border: 3px solid #d42426;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            max-width: 92vw;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0.82);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .image-viewer.open .viewer-card {
+            transform: scale(1);
+        }
+
+        .viewer-card img {
+            max-width: 84vw;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .viewer-caption {
+            margin-top: 10px;
+            font-family: 'Kalam', cursive;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #c81d25;
+        }
+
+        .viewer-close-x {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff3b3f 0%, #b31217 100%);
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease;
+            z-index: 310;
+        }
+
+        .viewer-close-x:active {
+            transform: scale(0.9);
+        }
+
         .floating-heart {
             position: fixed;
             font-size: 24px;
@@ -899,6 +1064,9 @@
 </head>
 <body>
 
+    <!-- AUDIO DE FONDO (Sube tu canción como musica.mp3 a tu carpeta) -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
     <!-- CINTA Y LAZO ROJO SUPERIOR -->
     <div class="top-ribbon-container">
         <div class="ribbon-band"></div>
@@ -911,6 +1079,15 @@
             <path d="M84 38 C102 22, 114 28, 112 40 C110 48, 94 44, 84 38 Z" fill="#ff5e62" opacity="0.5"/>
             <rect x="60" y="27" width="20" height="22" rx="6" fill="#c81d25" stroke="#ffd700" stroke-width="2"/>
         </svg>
+    </div>
+
+    <!-- CARTELITO DE MÚSICA: SÍ / NO -->
+    <div class="music-widget" id="musicWidget">
+        <span class="music-label">
+            <span class="music-note-icon">🎵</span> Música:
+        </span>
+        <button class="music-btn" id="musicYesBtn">SÍ</button>
+        <button class="music-btn active" id="musicNoBtn">NO</button>
     </div>
 
     <!-- SALÓN NAVIDEÑO DE FONDO: CHIMENEA ENCENDIDA + ÁRBOL CON LUCES REALES -->
@@ -952,7 +1129,6 @@
             <circle cx="125" cy="81" r="5" fill="#e62e31"/><circle cx="165" cy="87" r="4" fill="#ffd700"/>
             <circle cx="202" cy="86" r="4" fill="#e62e31"/>
 
-            <!-- Velitas navideñas sobre la repisa con llama fija sobre la mecha -->
             <rect x="42" y="42" width="10" height="20" rx="2" fill="#fffdf5" stroke="#d4af37" stroke-width="1"/>
             <ellipse cx="47" cy="36" rx="3" ry="5.5" fill="#ff9d00" class="candle-flame"/>
             <ellipse cx="47" cy="37" rx="1.5" ry="3" fill="#fff6a1" class="candle-flame"/>
@@ -1088,8 +1264,8 @@
         <p class="instruction" id="instruction">Toca a la reina navideña 12 veces 🎄✨</p>
 
         <div class="center-showcase">
-            <!-- Gatito 1 -->
-            <div class="pet-ornament pet-left">
+            <!-- Gatito 1 (al tocarlo se abre en grande) -->
+            <div class="pet-ornament pet-left" onclick="openImageViewer('gato1.jpg', 'Feliz Navidad 🦌')">
                 <span class="pet-pin">🔔</span>
                 <div class="pet-photo-box">
                     <img src="gato1.jpg" alt="Michi Reno">
@@ -1125,8 +1301,8 @@
                 <div class="holly-badge">🎄</div>
             </div>
 
-            <!-- Gatito 2 enfocado en su carita y gorrito -->
-            <div class="pet-ornament pet-right">
+            <!-- Gatito 2 (al tocarlo se abre en grande) -->
+            <div class="pet-ornament pet-right" onclick="openImageViewer('gato2.jpg', 'Jo Jo Jo 🎅')">
                 <span class="pet-pin">🎀</span>
                 <div class="pet-photo-box cat2-focus">
                     <img src="gato2.jpg" alt="Michi Santa">
@@ -1171,9 +1347,10 @@
             </div>
 
             <div class="letter-row">
-                <div class="polaroid left-pic">
+                <div class="polaroid left-pic" onclick="openImageViewer('alexis.jpg', 'Con amor ❤️')">
+                    <span class="zoom-hint">🔍</span>
                     <img id="img1" src="alexis.jpg" alt="Alexis y Mamá">
-                    <span>Kenneth y Mamá ❤️</span>
+                    <span>Con amor ❤️</span>
                 </div>
 
                 <div class="mini-card-slot">
@@ -1211,9 +1388,10 @@
                     </div>
                 </div>
 
-                <div class="polaroid right-pic">
+                <div class="polaroid right-pic" onclick="openImageViewer('mafe.jpg', 'Suegrita & Mafe 🔴🔵')">
+                    <span class="zoom-hint">🔍</span>
                     <img id="img2" src="mafe.jpg" alt="Suegrita y Mafe">
-                    <span>Mafe & Seño Moni 💙❤️</span>
+                    <span>Suegrita & Mafe 🔴🔵</span>
                 </div>
             </div>
 
@@ -1223,8 +1401,68 @@
         </div>
     </div>
 
+    <!-- VISOR DE IMÁGENES EN GRANDE CON BOTÓN X -->
+    <div class="image-viewer" id="imageViewer">
+        <div class="viewer-card">
+            <button class="viewer-close-x" id="viewerCloseX" title="Cerrar imagen">✕</button>
+            <img id="viewerImg" src="" alt="Vista ampliada">
+            <div class="viewer-caption" id="viewerCaption"></div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
+        /* --- CONTROL DE MÚSICA: SÍ / NO --- */
+        const bgMusic = document.getElementById('bgMusic');
+        const musicWidget = document.getElementById('musicWidget');
+        const musicYesBtn = document.getElementById('musicYesBtn');
+        const musicNoBtn = document.getElementById('musicNoBtn');
+        let userTurnedOffMusic = false;
+
+        function turnMusicOn() {
+            userTurnedOffMusic = false;
+            bgMusic.volume = 0.65;
+            bgMusic.play().then(() => {
+                musicYesBtn.classList.add('active');
+                musicNoBtn.classList.remove('active');
+                musicWidget.classList.add('playing');
+            }).catch(() => {});
+        }
+
+        function turnMusicOff() {
+            userTurnedOffMusic = true;
+            bgMusic.pause();
+            musicNoBtn.classList.add('active');
+            musicYesBtn.classList.remove('active');
+            musicWidget.classList.remove('playing');
+        }
+
+        musicYesBtn.addEventListener('click', turnMusicOn);
+        musicNoBtn.addEventListener('click', turnMusicOff);
+
+        /* --- VISOR DE IMÁGENES CON BOTÓN X --- */
+        const imageViewer = document.getElementById('imageViewer');
+        const viewerImg = document.getElementById('viewerImg');
+        const viewerCaption = document.getElementById('viewerCaption');
+        const viewerCloseX = document.getElementById('viewerCloseX');
+
+        function openImageViewer(src, caption) {
+            viewerImg.src = src;
+            viewerCaption.textContent = caption || '';
+            imageViewer.classList.add('open');
+            if (navigator.vibrate) navigator.vibrate(20);
+        }
+
+        function closeImageViewer() {
+            imageViewer.classList.remove('open');
+        }
+
+        viewerCloseX.addEventListener('click', closeImageViewer);
+        imageViewer.addEventListener('click', (e) => {
+            if (e.target === imageViewer) closeImageViewer();
+        });
+
+        /* --- VOLVER TRANSPARENTE EL FONDO BLANCO DE REINA.PNG --- */
         (function makeQueenTransparent() {
             const img = new Image();
             img.src = 'reina.png';
@@ -1250,6 +1488,7 @@
             };
         })();
 
+        /* --- NIEVE SUAVE --- */
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -1294,6 +1533,7 @@
         }
         drawSnow();
 
+        /* --- LÓGICA DE LOS 12 TOQUES --- */
         const phrases = [
             "Ma 👑",
             "La mujer más fuerte",
@@ -1351,6 +1591,11 @@
 
         tapArea.addEventListener('click', (e) => {
             if (currentTap >= totalTaps) return;
+
+            /* Inicia la música automáticamente en el primer toque si no la apagó */
+            if (!userTurnedOffMusic && bgMusic.paused) {
+                turnMusicOn();
+            }
 
             currentTap++;
             const percent = (currentTap / totalTaps) * 100;
