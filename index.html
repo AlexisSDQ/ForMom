@@ -16,7 +16,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: radial-gradient(circle at top, #1e2d4a 0%, #131b2e 55%, #2b121d 100%);
+            background: radial-gradient(circle at top, #233559 0%, #162038 55%, #331522 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -24,7 +24,7 @@
             justify-content: center;
             overflow: hidden;
             text-align: center;
-            padding: 20px;
+            padding: 16px;
             color: #fff;
             position: relative;
         }
@@ -64,8 +64,8 @@
         .bulb:nth-child(4n+4) { background: #3498db; box-shadow: 0 0 12px #3498db; animation-delay: 1.2s; }
 
         @keyframes glow {
-            from { opacity: 0.4; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1.1); }
+            from { opacity: 0.45; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.12); }
         }
 
         /* FASE 1: REINA NAVIDEÑA + MICHIS NAVIDEÑOS */
@@ -76,7 +76,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 560px;
+            max-width: 680px;
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
@@ -88,8 +88,8 @@
         }
 
         .instruction {
-            font-size: 1rem;
-            color: #f8e5b8;
+            font-size: 1.05rem;
+            color: #ffeaa7;
             margin-bottom: 18px;
             letter-spacing: 0.5px;
             text-shadow: 0 2px 8px rgba(0,0,0,0.4);
@@ -101,20 +101,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 20px;
             width: 100%;
             position: relative;
         }
 
-        /* Marcos de los gatitos con movimiento inclinado izquierda-derecha */
+        /* Marcos de los gatitos MÁS GRANDES con movimiento inclinado izquierda-derecha */
         .pet-ornament {
             position: relative;
-            width: 96px;
+            width: 138px;
             background: linear-gradient(180deg, #fffdf9 0%, #f7ebd4 100%);
-            padding: 5px 5px 14px 5px;
-            border-radius: 14px;
-            border: 2px solid #ffd700;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            padding: 6px 6px 16px 6px;
+            border-radius: 16px;
+            border: 2.5px solid #ffd700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             flex-shrink: 0;
             transform-origin: top center;
         }
@@ -129,78 +129,45 @@
 
         @keyframes swayLeftRight {
             0%, 100% {
-                transform: rotate(-9deg) translateY(0px);
+                transform: rotate(-8deg) translateY(0px);
             }
             50% {
-                transform: rotate(9deg) translateY(-4px);
+                transform: rotate(8deg) translateY(-5px);
             }
         }
 
         .pet-ornament img {
             width: 100%;
-            height: 86px;
+            height: 126px;
             object-fit: cover;
-            border-radius: 10px;
+            object-position: center 25%;
+            border-radius: 11px;
             display: block;
             border: 1px solid rgba(212, 36, 38, 0.3);
         }
 
         .pet-pin {
             position: absolute;
-            top: -11px;
+            top: -13px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 16px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+            font-size: 18px;
         }
 
         .pet-tag {
             display: block;
             font-family: 'Kalam', cursive;
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #b31217;
-            margin-top: 3px;
+            margin-top: 5px;
             line-height: 1;
-        }
-
-        /* Ajuste responsivo para pantallas muy angostas */
-        @media (max-width: 420px) {
-            .center-showcase {
-                gap: 6px;
-            }
-            .pet-ornament {
-                width: 74px;
-                padding: 4px 4px 10px 4px;
-            }
-            .pet-ornament img {
-                height: 66px;
-            }
-            .queen-container {
-                width: 195px !important;
-                height: 195px !important;
-            }
-            .progress-ring {
-                width: 195px !important;
-                height: 195px !important;
-            }
-            .emoji-wrapper {
-                font-size: 96px !important;
-                width: 120px !important;
-                height: 120px !important;
-            }
-            .santa-hat-svg {
-                width: 54px !important;
-                height: 54px !important;
-                top: -10px !important;
-                right: 8px !important;
-            }
         }
 
         .queen-container {
             position: relative;
-            width: 225px;
-            height: 225px;
+            width: 230px;
+            height: 230px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -223,7 +190,7 @@
         }
 
         .progress-ring__circle-bg {
-            stroke: rgba(255, 255, 255, 0.15);
+            stroke: rgba(255, 255, 255, 0.22);
         }
 
         .progress-ring__circle {
@@ -239,21 +206,41 @@
             z-index: 15;
         }
 
+        /* Contenedor de la princesa tierna */
         .emoji-wrapper {
             position: relative;
-            font-size: 112px;
-            line-height: 1;
-            width: 140px;
-            height: 140px;
+            width: 145px;
+            height: 145px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .princess-img {
+            position: absolute;
+            width: 132px;
+            height: 132px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        /* Versión base tierna en tono pastel suave (nada oscura ni turbia) */
+        .princess-soft {
+            opacity: 0.42;
+            filter: saturate(0.55) brightness(1.15);
+        }
+
+        /* Versión a todo color que se va llenando */
+        .princess-filled {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: saturate(1.15) brightness(1.04);
+        }
+
         .santa-hat-svg {
             position: absolute;
-            top: -12px;
-            right: 10px;
+            top: -10px;
+            right: 8px;
             width: 64px;
             height: 64px;
             transform: rotate(22deg);
@@ -267,47 +254,69 @@
 
         .sparkle {
             position: absolute;
-            font-size: 18px;
+            font-size: 19px;
             animation: twinkle 1.8s infinite ease-in-out;
+            z-index: 14;
         }
-        .s1 { top: 12px; left: 8px; animation-delay: 0s; }
-        .s2 { top: 22px; right: 4px; animation-delay: 0.6s; }
-        .s3 { bottom: 18px; left: 10px; animation-delay: 1.2s; }
+        .s1 { top: 12px; left: 6px; animation-delay: 0s; }
+        .s2 { top: 22px; right: 2px; animation-delay: 0.6s; }
+        .s3 { bottom: 16px; left: 8px; animation-delay: 1.2s; }
 
         @keyframes twinkle {
-            0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; }
-            50% { transform: scale(1.2) rotate(20deg); opacity: 1; }
+            0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.55; }
+            50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
         }
 
-        .emoji-empty {
-            position: absolute;
-            filter: grayscale(100%) brightness(0.75) opacity(0.45);
-        }
-
-        .emoji-filled {
-            position: absolute;
-            clip-path: inset(100% 0 0 0);
-            transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        /* Ajuste responsivo para pantallas de celular */
+        @media (max-width: 520px) {
+            .center-showcase {
+                gap: 8px;
+            }
+            .pet-ornament {
+                width: 102px;
+                padding: 5px 5px 12px 5px;
+            }
+            .pet-ornament img {
+                height: 94px;
+            }
+            .queen-container {
+                width: 175px;
+                height: 175px;
+            }
+            .emoji-wrapper {
+                width: 112px;
+                height: 112px;
+            }
+            .princess-img {
+                width: 102px;
+                height: 102px;
+            }
+            .santa-hat-svg {
+                width: 50px;
+                height: 50px;
+                top: -8px;
+                right: 4px;
+            }
         }
 
         .counter {
             margin-top: 14px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: #ffd700;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 4px 14px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.35);
         }
 
         .phrase-box {
-            min-height: 110px;
-            margin-top: 18px;
+            min-height: 105px;
+            margin-top: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            max-width: 350px;
+            max-width: 360px;
             padding: 0 10px;
         }
 
@@ -315,7 +324,7 @@
             font-size: 1.4rem;
             font-weight: 700;
             color: #ffffff;
-            text-shadow: 0 2px 12px rgba(212, 36, 38, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+            text-shadow: 0 2px 12px rgba(212, 36, 38, 0.85), 0 0 20px rgba(255, 215, 0, 0.45);
             line-height: 1.35;
             opacity: 0;
             transform: translateY(15px) scale(0.95);
@@ -530,7 +539,7 @@
         .real-letter {
             position: relative;
             width: 100%;
-            max-width: 410px;
+            max-width: 440px;
             background-color: #fdf8ee;
             background-image: 
                 linear-gradient(90deg, transparent 28px, rgba(212, 36, 38, 0.22) 28px, rgba(212, 36, 38, 0.22) 30px, transparent 30px),
@@ -578,7 +587,7 @@
 
         .letter-header h2 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.15rem;
+            font-size: 2.2rem;
             color: #b31217;
             text-shadow: 0 1px 1px rgba(255,255,255,0.8);
         }
@@ -590,11 +599,12 @@
             justify-content: space-between;
             gap: 10px;
             margin-bottom: 20px;
-            min-height: 155px;
+            min-height: 175px;
         }
 
+        /* Polaroids dentro de la carta también más grandes */
         .polaroid {
-            width: 115px;
+            width: 138px;
             flex-shrink: 0;
             background: #fff;
             padding: 6px 6px 16px 6px;
@@ -614,7 +624,7 @@
 
         .polaroid img {
             width: 100%;
-            height: 105px;
+            height: 130px;
             object-fit: cover;
             object-position: center;
             border-radius: 2px;
@@ -626,7 +636,7 @@
             display: block;
             text-align: center;
             font-family: 'Kalam', cursive;
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: #7a6558;
             margin-top: 4px;
         }
@@ -634,14 +644,15 @@
         .mini-card-slot {
             position: relative;
             flex: 1;
-            min-height: 150px;
+            min-height: 165px;
             display: flex;
             align-items: center;
         }
 
+        /* Mini cartita con scroll interno suave */
         .mini-letter {
             width: 100%;
-            max-height: 185px;
+            max-height: 195px;
             overflow-y: auto;
             background: #fffdf8;
             border: 1.5px dashed #d4af37;
@@ -723,7 +734,7 @@
         }
 
         .pull-tab.right-edge {
-            right: -24px;
+            right: -22px;
             border-radius: 14px 4px 4px 14px;
             animation: nudgeLeft 1.6s infinite ease-in-out;
         }
@@ -734,7 +745,7 @@
         }
 
         .pull-tab.left-edge {
-            left: -24px;
+            left: -22px;
             border-radius: 4px 14px 14px 4px;
             background: linear-gradient(135deg, #1e5631 0%, #133b20 100%);
             animation: nudgeRight 1.6s infinite ease-in-out;
@@ -836,8 +847,9 @@
                     <span class="sparkle s2">🌟</span>
                     <span class="sparkle s3">❄️</span>
 
-                    <span class="emoji-empty">👸</span>
-                    <span class="emoji-filled" id="emojiFilled">👸</span>
+                    <!-- Ilustración kawaii tierna de la princesa -->
+                    <img class="princess-img princess-soft" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f478.svg" alt="Princesa">
+                    <img class="princess-img princess-filled" id="emojiFilled" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f478.svg" alt="Princesa">
                 </div>
 
                 <div class="holly-badge">🎄</div>
