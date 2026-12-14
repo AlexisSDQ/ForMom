@@ -11,12 +11,15 @@
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
             user-select: none;
+            outline: none;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: radial-gradient(circle at top, #233559 0%, #162038 55%, #331522 100%);
+            /* Fondo Rojo Navideño vibrante con centro cálido */
+            background: radial-gradient(circle at top, #c81d25 0%, #8c0d13 55%, #4a0408 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -39,6 +42,7 @@
             z-index: 1;
         }
 
+        /* Luces navideñas en rojo, blanco y dorado */
         .lights-bar {
             position: fixed;
             top: -5px;
@@ -56,14 +60,13 @@
             border-radius: 50%;
             animation: glow 1.5s infinite alternate;
         }
-        .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 12px #ffd700; animation-delay: 0.4s; }
-        .bulb:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 0 12px #2ecc71; animation-delay: 0.8s; }
-        .bulb:nth-child(4n+4) { background: #3498db; box-shadow: 0 0 12px #3498db; animation-delay: 1.2s; }
+        .bulb:nth-child(3n+1) { background: #ffffff; box-shadow: 0 0 14px #ffffff; animation-delay: 0s; }
+        .bulb:nth-child(3n+2) { background: #ff3b3f; box-shadow: 0 0 14px #ff3b3f; animation-delay: 0.4s; }
+        .bulb:nth-child(3n+3) { background: #ffd700; box-shadow: 0 0 14px #ffd700; animation-delay: 0.8s; }
 
         @keyframes glow {
-            from { opacity: 0.45; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1.12); }
+            from { opacity: 0.5; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.15); }
         }
 
         /* FASE 1: REINA NAVIDEÑA + MICHIS */
@@ -86,11 +89,16 @@
         }
 
         .instruction {
-            font-size: 1.05rem;
-            color: #ffeaa7;
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            padding: 6px 18px;
+            border-radius: 25px;
             margin-bottom: 18px;
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 6px rgba(120, 0, 0, 0.5);
             animation: pulse 2s infinite;
         }
 
@@ -106,11 +114,11 @@
         .pet-ornament {
             position: relative;
             width: 138px;
-            background: linear-gradient(180deg, #fffdf9 0%, #f7ebd4 100%);
+            background: #ffffff;
             padding: 6px 6px 16px 6px;
             border-radius: 16px;
-            border: 2.5px solid #ffd700;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(60, 0, 5, 0.45);
             flex-shrink: 0;
             transform-origin: top center;
         }
@@ -130,7 +138,7 @@
             object-position: center 25%;
             border-radius: 11px;
             display: block;
-            border: 1px solid rgba(212, 36, 38, 0.3);
+            border: 1.5px solid #d42426;
         }
 
         .pet-pin {
@@ -146,12 +154,12 @@
             font-family: 'Kalam', cursive;
             font-size: 0.78rem;
             font-weight: 700;
-            color: #b31217;
+            color: #c81d25;
             margin-top: 5px;
             line-height: 1;
         }
 
-        /* BOTÓN CIRCULAR DE LA REINA QUE SE LLENA */
+        /* BOTÓN CIRCULAR DE LA REINA EN BLANCO Y ROJO */
         .queen-container {
             position: relative;
             width: 235px;
@@ -161,11 +169,13 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 50%;
+            touch-action: manipulation;
+            transition: transform 0.14s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .queen-container:active {
-            transform: scale(0.92);
+            transform: scale(0.93);
         }
 
         .progress-ring {
@@ -175,16 +185,17 @@
             width: 100%;
             height: 100%;
             transform: rotate(-90deg);
+            pointer-events: none;
         }
 
         .progress-ring__circle-bg {
-            stroke: rgba(255, 255, 255, 0.22);
+            stroke: rgba(255, 255, 255, 0.35);
         }
 
         .progress-ring__circle {
             stroke: url(#christmasGradient);
             stroke-linecap: round;
-            transition: stroke-dashoffset 0.4s ease;
+            transition: stroke-dashoffset 0.35s ease;
         }
 
         .holly-badge {
@@ -192,52 +203,58 @@
             bottom: 2px;
             font-size: 28px;
             z-index: 15;
+            pointer-events: none;
         }
 
-        /* Círculo interior con la ilustración de la reina */
+        /* Círculo interior blanco luminoso con halo rojo */
         .emoji-wrapper {
             position: relative;
-            width: 175px;
-            height: 175px;
+            width: 174px;
+            height: 174px;
             border-radius: 50%;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .princess-img {
-            position: absolute;
-            width: 162px;
-            height: 162px;
-            object-fit: contain;
+            background: radial-gradient(circle, #ffffff 55%, #ffe6e8 100%);
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.45), inset 0 0 15px rgba(212, 36, 38, 0.18);
             pointer-events: none;
-            /* Mezcla el fondo blanco de la imagen suavemente */
-            mix-blend-mode: multiply;
         }
 
-        /* Fondo circular claro dentro del anillo para que el blend-mode quede perfecto */
-        .emoji-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 6px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fffdf9 60%, #f3e6d3 100%);
-            z-index: 0;
-        }
-
+        /* Capa base en tono rosado/rojo cálido (nada gris) */
         .princess-soft {
-            z-index: 1;
-            opacity: 0.32;
-            filter: saturate(0.35);
+            position: absolute;
+            bottom: 6px;
+            width: 158px;
+            height: 158px;
+            object-fit: contain;
+            opacity: 0.35;
+            filter: sepia(0.45) hue-rotate(-35deg) saturate(1.8) brightness(1.05);
+            pointer-events: none;
+        }
+
+        /* Cortina fluida que sube desde abajo */
+        .fill-mask {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 158px;
+            height: 0%;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
         }
 
         .princess-filled {
-            z-index: 2;
-            clip-path: inset(100% 0 0 0);
-            transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-            filter: saturate(1.1);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 158px;
+            height: 158px;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .sparkle {
@@ -245,13 +262,14 @@
             font-size: 19px;
             animation: twinkle 1.8s infinite ease-in-out;
             z-index: 14;
+            pointer-events: none;
         }
         .s1 { top: 22px; left: 22px; animation-delay: 0s; }
         .s2 { top: 28px; right: 20px; animation-delay: 0.6s; }
         .s3 { bottom: 26px; left: 24px; animation-delay: 1.2s; }
 
         @keyframes twinkle {
-            0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.55; }
+            0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.65; }
             50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
         }
 
@@ -261,18 +279,19 @@
             .pet-ornament img { height: 94px; }
             .queen-container { width: 180px; height: 180px; }
             .emoji-wrapper { width: 134px; height: 134px; }
-            .princess-img { width: 124px; height: 124px; }
+            .princess-soft, .fill-mask, .princess-filled { width: 120px; }
+            .princess-soft, .princess-filled { height: 120px; }
         }
 
         .counter {
             margin-top: 14px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #ffd700;
-            background: rgba(255, 255, 255, 0.12);
-            padding: 4px 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #c81d25;
+            background: #ffffff;
+            padding: 4px 18px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 4px 12px rgba(60, 0, 5, 0.35);
         }
 
         .phrase-box {
@@ -286,10 +305,10 @@
         }
 
         .phrase-text {
-            font-size: 1.4rem;
+            font-size: 1.42rem;
             font-weight: 700;
             color: #ffffff;
-            text-shadow: 0 2px 12px rgba(212, 36, 38, 0.85), 0 0 20px rgba(255, 215, 0, 0.45);
+            text-shadow: 0 3px 12px rgba(70, 0, 5, 0.8), 0 0 18px rgba(255, 255, 255, 0.45);
             line-height: 1.35;
             opacity: 0;
             transform: translateY(15px) scale(0.95);
@@ -323,9 +342,9 @@
 
         .gift-prompt {
             font-size: 1.25rem;
-            font-weight: 600;
-            color: #ffd700;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(70, 0, 0, 0.7);
             margin-bottom: 45px;
             max-width: 300px;
             line-height: 1.4;
@@ -351,9 +370,9 @@
 
         .gift-glow {
             position: absolute;
-            width: 240px;
-            height: 240px;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.45) 0%, rgba(212, 36, 38, 0.2) 50%, transparent 70%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 215, 0, 0.25) 45%, transparent 70%);
             border-radius: 50%;
             z-index: -1;
         }
@@ -362,9 +381,9 @@
             position: relative;
             width: 184px;
             height: 42px;
-            background: linear-gradient(135deg, #e62e31 0%, #b31217 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f5e6e8 100%);
             border-radius: 10px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            box-shadow: 0 6px 15px rgba(60, 0, 0, 0.4);
             z-index: 5;
             display: flex;
             justify-content: center;
@@ -376,7 +395,7 @@
             content: '';
             width: 34px;
             height: 100%;
-            background: linear-gradient(90deg, #f3c623, #ffe875, #d4af37);
+            background: linear-gradient(90deg, #b31217, #e62e31, #b31217);
         }
 
         .gift-bow {
@@ -393,16 +412,16 @@
         }
 
         @keyframes bowPulse {
-            from { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6)); }
-            to { transform: scale(1.15); filter: drop-shadow(0 0 18px rgba(255, 215, 0, 1)); }
+            from { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
+            to { transform: scale(1.16); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1)); }
         }
 
         .bow-left, .bow-right {
             width: 40px;
             height: 32px;
-            border: 7px solid #ffd700;
+            border: 7px solid #ff2a30;
             border-radius: 50% 50% 0 50%;
-            background: rgba(255, 215, 0, 0.25);
+            background: rgba(255, 255, 255, 0.85);
         }
 
         .bow-left { transform: rotate(-25deg); margin-right: -4px; }
@@ -412,7 +431,8 @@
             position: absolute;
             width: 20px;
             height: 20px;
-            background: radial-gradient(circle, #fff3a1, #d4af37);
+            background: radial-gradient(circle, #ff5e62, #b31217);
+            border: 2px solid #ffffff;
             border-radius: 50%;
             box-shadow: 0 2px 6px rgba(0,0,0,0.4);
         }
@@ -421,9 +441,9 @@
             position: relative;
             width: 166px;
             height: 130px;
-            background: linear-gradient(180deg, #c91e21 0%, #8e0e11 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #f2dede 100%);
             border-radius: 0 0 14px 14px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 15px 30px rgba(60, 0, 0, 0.5);
             display: flex;
             justify-content: center;
             overflow: hidden;
@@ -433,7 +453,7 @@
             content: '';
             width: 34px;
             height: 100%;
-            background: linear-gradient(90deg, #f3c623, #ffe875, #d4af37);
+            background: linear-gradient(90deg, #b31217, #e62e31, #b31217);
         }
 
         .gift-body::after {
@@ -443,7 +463,7 @@
             left: 0;
             width: 100%;
             height: 28px;
-            background: linear-gradient(180deg, #f3c623, #ffe875, #d4af37);
+            background: linear-gradient(180deg, #b31217, #e62e31, #b31217);
             box-shadow: 0 2px 6px rgba(0,0,0,0.25);
         }
 
@@ -471,7 +491,7 @@
         .modal {
             position: fixed;
             inset: 0;
-            background: rgba(10, 15, 28, 0.85);
+            background: rgba(65, 5, 10, 0.82);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
@@ -490,14 +510,14 @@
             position: relative;
             width: 100%;
             max-width: 440px;
-            background-color: #fdf8ee;
+            background-color: #ffffff;
             background-image: 
-                linear-gradient(90deg, transparent 28px, rgba(212, 36, 38, 0.22) 28px, rgba(212, 36, 38, 0.22) 30px, transparent 30px),
-                repeating-linear-gradient(transparent, transparent 27px, rgba(160, 140, 110, 0.18) 28px);
-            border-radius: 12px;
+                linear-gradient(90deg, transparent 28px, rgba(212, 36, 38, 0.25) 28px, rgba(212, 36, 38, 0.25) 30px, transparent 30px),
+                repeating-linear-gradient(transparent, transparent 27px, rgba(212, 36, 38, 0.1) 28px);
+            border-radius: 14px;
             padding: 26px 16px 20px 16px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 35px rgba(210, 180, 140, 0.35);
-            border: 1px solid #e6d5b8;
+            box-shadow: 0 25px 60px rgba(45, 0, 5, 0.65);
+            border: 3px solid #d42426;
             color: #3d2c24;
             text-align: left;
             transform: translateY(80px) scale(0.75) rotate(-2deg);
@@ -509,19 +529,19 @@
 
         .wax-seal {
             position: absolute;
-            top: -18px;
+            top: -20px;
             left: 50%;
             transform: translateX(-50%);
-            width: 42px;
-            height: 42px;
-            background: radial-gradient(circle at 30% 30%, #e62e31, #990f12);
-            border: 2px solid #ffd700;
+            width: 44px;
+            height: 44px;
+            background: radial-gradient(circle at 30% 30%, #ff3b3f, #990f12);
+            border: 3px solid #ffffff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
             z-index: 20;
         }
 
@@ -534,8 +554,7 @@
         .letter-header h2 {
             font-family: 'Dancing Script', cursive;
             font-size: 2.2rem;
-            color: #b31217;
-            text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+            color: #c81d25;
         }
 
         .letter-row {
@@ -553,9 +572,9 @@
             flex-shrink: 0;
             background: #fff;
             padding: 6px 6px 16px 6px;
-            border-radius: 4px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.18);
-            border: 1px solid #eadbc8;
+            border-radius: 6px;
+            box-shadow: 0 6px 15px rgba(150, 15, 20, 0.2);
+            border: 1.5px solid #f2c6c8;
             z-index: 5;
         }
 
@@ -567,9 +586,9 @@
             height: 130px;
             object-fit: cover;
             object-position: center;
-            border-radius: 2px;
+            border-radius: 3px;
             display: block;
-            background: #f0e6d6;
+            background: #fff5f5;
         }
 
         .polaroid span {
@@ -577,7 +596,8 @@
             text-align: center;
             font-family: 'Kalam', cursive;
             font-size: 0.74rem;
-            color: #7a6558;
+            font-weight: 700;
+            color: #b31217;
             margin-top: 4px;
         }
 
@@ -593,11 +613,11 @@
             width: 100%;
             max-height: 195px;
             overflow-y: auto;
-            background: #fffdf8;
-            border: 1.5px dashed #d4af37;
+            background: #fffafa;
+            border: 1.5px dashed #d42426;
             border-radius: 10px;
             padding: 10px 11px;
-            box-shadow: 0 6px 18px rgba(139, 90, 43, 0.18);
+            box-shadow: 0 6px 18px rgba(180, 20, 30, 0.15);
             font-family: 'Kalam', cursive;
             font-size: 0.88rem;
             line-height: 1.38;
@@ -611,7 +631,7 @@
         .mini-letter p { margin-bottom: 8px; }
         .mini-letter p:last-child { margin-bottom: 0; }
         .mini-letter::-webkit-scrollbar { width: 4px; }
-        .mini-letter::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.6); border-radius: 4px; }
+        .mini-letter::-webkit-scrollbar-thumb { background: rgba(212, 36, 38, 0.5); border-radius: 4px; }
 
         .mini-letter.from-right { transform: translateX(45px) scale(0.92); }
         .mini-letter.from-right.open { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
@@ -621,10 +641,10 @@
 
         .mini-letter-title {
             font-weight: 700;
-            color: #b31217;
+            color: #c81d25;
             font-size: 0.94rem;
             margin-bottom: 6px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            border-bottom: 1px solid rgba(212, 36, 38, 0.25);
             padding-bottom: 3px;
         }
 
@@ -632,9 +652,9 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: linear-gradient(135deg, #d42426 0%, #9e1114 100%);
+            background: linear-gradient(135deg, #e62e31 0%, #9e1114 100%);
             color: #fff;
-            border: 2px solid #ffd700;
+            border: 2px solid #ffffff;
             padding: 8px 13px;
             font-family: 'Poppins', sans-serif;
             font-size: 0.82rem;
@@ -662,7 +682,9 @@
         .pull-tab.left-edge {
             left: -22px;
             border-radius: 4px 14px 14px 4px;
-            background: linear-gradient(135deg, #1e5631 0%, #133b20 100%);
+            background: #ffffff;
+            color: #c81d25;
+            border: 2px solid #c81d25;
             animation: nudgeRight 1.6s infinite ease-in-out;
         }
 
@@ -680,15 +702,15 @@
         .letter-footer { text-align: center; margin-top: 6px; }
 
         .close-btn {
-            background: #8c6239;
+            background: #c81d25;
             color: #fff;
             border: none;
-            padding: 8px 22px;
+            padding: 8px 24px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px rgba(150, 15, 20, 0.3);
         }
 
         .floating-heart {
@@ -705,7 +727,7 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.75; }
+            0%, 100% { opacity: 0.85; }
             50% { opacity: 1; }
         }
     </style>
@@ -720,7 +742,7 @@
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
 
-    <!-- FASE 1: REINA NAVIDEÑA QUE SE LLENA AL APLASTAR 12 VECES -->
+    <!-- FASE 1: REINA NAVIDEÑA -->
     <div class="stage" id="queenStage">
         <p class="instruction" id="instruction">Toca a la reina navideña 12 veces 🎄✨</p>
 
@@ -736,10 +758,11 @@
             <div class="queen-container" id="tapArea">
                 <svg class="progress-ring" viewBox="0 0 240 240">
                     <defs>
+                        <!-- Aro de progreso Blanco y Rojo vibrante -->
                         <linearGradient id="christmasGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffd700" />
-                            <stop offset="50%" stop-color="#ff3b3f" />
-                            <stop offset="100%" stop-color="#2ecc71" />
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="50%" stop-color="#ffd700" />
+                            <stop offset="100%" stop-color="#ff2a30" />
                         </linearGradient>
                     </defs>
                     <circle class="progress-ring__circle-bg" stroke-width="9" fill="transparent" r="106" cx="120" cy="120"/>
@@ -751,9 +774,10 @@
                 <span class="sparkle s3">❄️</span>
 
                 <div class="emoji-wrapper">
-                    <!-- Guarda la imagen de la reina como reina.png en GitHub -->
-                    <img class="princess-img princess-soft" src="reina.png" alt="Reina">
-                    <img class="princess-img princess-filled" id="emojiFilled" src="reina.png" alt="Reina">
+                    <img class="princess-soft" id="princessSoft" src="reina.png" alt="Reina">
+                    <div class="fill-mask" id="fillMask">
+                        <img class="princess-filled" id="princessFilled" src="reina.png" alt="Reina">
+                    </div>
                 </div>
 
                 <div class="holly-badge">🎄</div>
@@ -859,6 +883,32 @@
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
+        /* --- VOLVER TRANSPARENTE EL FONDO BLANCO DE REINA.PNG SIN PARPADEO --- */
+        (function makeQueenTransparent() {
+            const img = new Image();
+            img.src = 'reina.png';
+            img.onload = function() {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = img.naturalWidth;
+                    c.height = img.naturalHeight;
+                    const cx = c.getContext('2d');
+                    cx.drawImage(img, 0, 0);
+                    const imgData = cx.getImageData(0, 0, c.width, c.height);
+                    const d = imgData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) {
+                            d[i + 3] = 0;
+                        }
+                    }
+                    cx.putImageData(imgData, 0, 0);
+                    const cleanUrl = c.toDataURL('image/png');
+                    document.getElementById('princessSoft').src = cleanUrl;
+                    document.getElementById('princessFilled').src = cleanUrl;
+                } catch (err) {}
+            };
+        })();
+
         /* --- EFECTO DE NIEVE CAYENDO --- */
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
@@ -870,13 +920,13 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const snowflakes = Array.from({ length: 75 }, () => ({
+        const snowflakes = Array.from({ length: 85 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 3.5 + 1,
+            r: Math.random() * 3.5 + 1.2,
             speedY: Math.random() * 1.2 + 0.4,
             speedX: Math.random() * 0.6 - 0.3,
-            opacity: Math.random() * 0.7 + 0.3
+            opacity: Math.random() * 0.75 + 0.25
         }));
 
         function drawSnow() {
@@ -923,7 +973,7 @@
         const queenStage = document.getElementById('queenStage');
         const giftStage = document.getElementById('giftStage');
         const tapArea = document.getElementById('tapArea');
-        const emojiFilled = document.getElementById('emojiFilled');
+        const fillMask = document.getElementById('fillMask');
         const phraseText = document.getElementById('phraseText');
         const counter = document.getElementById('counter');
         const instruction = document.getElementById('instruction');
@@ -942,12 +992,12 @@
         function setProgress(percent) {
             const offset = circumference - (percent / 100) * circumference;
             progressCircle.style.strokeDashoffset = offset;
-            const topInset = 100 - percent;
-            emojiFilled.style.clipPath = `inset(${topInset}% 0 0 0)`;
+            const maxImgHeight = window.innerWidth <= 520 ? 120 : 158;
+            fillMask.style.height = `${(percent / 100) * maxImgHeight}px`;
         }
 
         function spawnHeart(x, y) {
-            const icons = ['❄️', '🎄', '❤️', '👑', '✨', '🔵', '🔴'];
+            const icons = ['❄️', '🎄', '❤️', '👑', '✨', '🤍', '❤️'];
             const heart = document.createElement('div');
             heart.className = 'floating-heart';
             heart.textContent = icons[Math.floor(Math.random() * icons.length)];
@@ -983,9 +1033,9 @@
                 instruction.style.animation = "none";
 
                 confetti({
-                    particleCount: 80,
+                    particleCount: 85,
                     spread: 70,
-                    colors: ['#ffd700', '#d42426', '#2ecc71', '#ffffff'],
+                    colors: ['#ffffff', '#ff2a30', '#ffd700'],
                     origin: { y: 0.6 }
                 });
 
@@ -1033,9 +1083,9 @@
 
             burstFlowers();
             confetti({
-                particleCount: 90,
+                particleCount: 95,
                 spread: 85,
-                colors: ['#ffd700', '#d42426', '#2ecc71', '#ffffff'],
+                colors: ['#ffffff', '#ff2a30', '#ffd700'],
                 origin: { y: 0.55 }
             });
 
